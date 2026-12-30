@@ -1,13 +1,15 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Activity, AlertCircle, CheckCircle2, Droplets, FileCheck2, FileText,
   HeartPulse, Loader2, Search, Upload, X,
 } from "lucide-react";
 
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { analyzeReportFile, analyzeReportText } from "../services/reportAnalyzerApi.js";
 import "./ReportAnalyzer.css";
 
 const SUPPORTED_EXTENSIONS = new Set(["pdf", "png", "jpg", "jpeg", "webp"]);
+
 const COPY = {
   English: {
     eyebrow: "SMART MEDICAL REPORT ANALYZER", titleA: "Report", titleB: "Analyzer",
@@ -38,6 +40,7 @@ const COPY = {
     processError: "Unable to process this report. Confirm the file is valid and try a clearer or text-based report.",
     resultsLanguage: (l) => `Results are in ${l}. Change the language and analyze again to update them.`,
   },
+
   Hindi: {
     eyebrow: "स्मार्ट मेडिकल रिपोर्ट विश्लेषक", titleA: "रिपोर्ट", titleB: "विश्लेषक",
     intro: "Member 3 की स्थानीय टेक्स्ट निष्कर्षण और संदर्भ-सीमा प्रक्रिया से मेडिकल PDF, तस्वीर या रिपोर्ट टेक्स्ट का विश्लेषण करें।",
@@ -67,6 +70,7 @@ const COPY = {
     processError: "रिपोर्ट प्रोसेस नहीं हो सकी। फ़ाइल की वैधता जाँचें और अधिक स्पष्ट या टेक्स्ट वाली रिपोर्ट आज़माएँ।",
     resultsLanguage: (l) => `परिणाम ${l} में हैं। भाषा बदलने के बाद उन्हें अपडेट करने के लिए फिर विश्लेषण करें।`,
   },
+
   Hinglish: {
     eyebrow: "SMART MEDICAL REPORT ANALYZER", titleA: "Report", titleB: "Analyzer",
     intro: "Member 3 ki local text extraction aur reference-range pipeline se medical PDF, image ya pasted report text analyze karein.",
@@ -115,6 +119,7 @@ function localizedStatus(status, t) {
 
 function translatedError(message, t) {
   const value = (message || "").toLowerCase();
+
   if (value.includes("cannot reach the local")) return t.unreachable;
   if (value.includes("invalid response")) return t.invalidResponse;
   if (value.includes("dependency") || value.includes("requirements.txt")) return t.dependency;
@@ -127,22 +132,40 @@ function translatedError(message, t) {
   if (value.includes("ocr did not find")) return t.noOcr;
   if (value.includes("unable to process this report")) return t.processError;
   if (value.includes("could not be analyzed")) return t.couldNotAnalyze;
+
   return message || t.couldNotAnalyze;
 }
 
 function ReportAnalyzer() {
+  const { language: appLanguage } = useLanguage();
+
+  // Convert global language code into the language name expected by the API.
+  const languageName =
+    appLanguage === "hi" ? "Hindi" :
+    appLanguage === "hinglish" ? "Hinglish" : "English";
+
+  const t = COPY[languageName] || COPY.English;
+
   const [file, setFile] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
   const [reportInput, setReportInput] = useState("");
   const [values, setValues] = useState([]);
   const [uploadNotice, setUploadNotice] = useState("");
-  const [language, setLanguage] = useState("English");
+
+  // Separate language used for medical explanations.
+  const [explanationLanguage, setExplanationLanguage] = useState(languageName);
   const [resultLanguage, setResultLanguage] = useState("");
+
   const [loading, setLoading] = useState(false);
   const [analyzingFile, setAnalyzingFile] = useState(false);
   const [error, setError] = useState("");
+
   const inFlight = useRef(false);
-  const t = COPY[language] || COPY.English;
+
+  // Keep explanation language in sync with the global app language.
+  useEffect(() => {
+    setExplanationLanguage(languageName);
+  }, [languageName]);
 
   const clearAnalysis = () => {
     setValues([]);
@@ -153,23 +176,30 @@ function ReportAnalyzer() {
   const handleFileChange = (event) => {
     const selectedFile = event.target.files?.[0];
     if (!selectedFile) return;
+
     clearAnalysis();
     setUploadNotice("");
+
     if (imagePreview) URL.revokeObjectURL(imagePreview);
+
     setImagePreview("");
     setFile(null);
     setReportInput("");
+
     if (selectedFile.size > 10 * 1024 * 1024) {
       setError(t.maxError);
       event.target.value = "";
       return;
     }
+
     const extension = selectedFile.name.split(".").pop()?.toLowerCase();
+
     if (!SUPPORTED_EXTENSIONS.has(extension)) {
       setError(t.formatError);
       event.target.value = "";
       return;
     }
+
     setFile(selectedFile);
     setImagePreview(extension === "pdf" ? "" : URL.createObjectURL(selectedFile));
     setUploadNotice(extension === "pdf" ? t.pdfNotice : t.imageNotice);
@@ -180,34 +210,45 @@ function ReportAnalyzer() {
     const results = analysis.results || {};
     const explanations = analysis.explanations || {};
     const units = analysis.units || {};
+
     const analyzedValues = Object.entries(parameters).map(([name, value]) => ({
-      name, value, unit: units[name] || "", ...(results[name] || {}), explanation: explanations[name] || "",
+      name,
+      value,
+      unit: units[name] || "",
+      ...(results[name] || {}),
+      explanation: explanations[name] || "",
     }));
+
     setValues(analyzedValues);
-    setResultLanguage(language);
+    setResultLanguage(explanationLanguage);
     setError("");
     setUploadNotice(analyzedValues.length ? "" : t.noParameters);
   };
 
   const submit = async (mode) => {
     if (inFlight.current) return;
+
     if (mode === "file" && !file) {
       setError(t.chooseFile);
       return;
     }
+
     if (mode === "text" && !reportInput.trim()) {
       setError(t.emptyText);
       return;
     }
+
     inFlight.current = true;
     setLoading(true);
     setAnalyzingFile(mode === "file");
     setError("");
     clearAnalysis();
+
     try {
       const analysis = mode === "file"
-        ? await analyzeReportFile(file, language)
-        : await analyzeReportText(reportInput, language);
+        ? await analyzeReportFile(file, explanationLanguage)
+        : await analyzeReportText(reportInput, explanationLanguage);
+
       applyAnalysis(analysis);
     } catch (analysisError) {
       setError(translatedError(analysisError.message, t));
@@ -220,6 +261,7 @@ function ReportAnalyzer() {
 
   const removeFile = () => {
     if (imagePreview) URL.revokeObjectURL(imagePreview);
+
     setFile(null);
     setImagePreview("");
     setReportInput("");
@@ -229,87 +271,263 @@ function ReportAnalyzer() {
 
   const getFileSize = (bytes) => {
     if (!bytes) return "0 KB";
+
     const mb = bytes / (1024 * 1024);
-    return mb >= 1 ? `${mb.toFixed(2)} MB` : `${(bytes / 1024).toFixed(1)} KB`;
+
+    return mb >= 1
+      ? `${mb.toFixed(2)} MB`
+      : `${(bytes / 1024).toFixed(1)} KB`;
   };
 
   return (
     <div className="report-page">
       <section className="report-header">
         <div>
-          <div className="report-eyebrow"><FileText size={14} /> {t.eyebrow}</div>
+          <div className="report-eyebrow">
+            <FileText size={14} /> {t.eyebrow}
+          </div>
+
           <h1>{t.titleA} <span>{t.titleB}</span></h1>
           <p>{t.intro}</p>
         </div>
-        <div className="report-header-icon"><HeartPulse size={35} /></div>
+
+        <div className="report-header-icon">
+          <HeartPulse size={35} />
+        </div>
       </section>
 
       <div className="report-container">
         <section className="report-card">
           <div className="report-card-header">
-            <div><span>{t.step1}</span><h2>{t.uploadEnter}</h2></div>
+            <div>
+              <span>{t.step1}</span>
+              <h2>{t.uploadEnter}</h2>
+            </div>
             <FileCheck2 size={23} className="green-icon" />
           </div>
+
           <label className="upload-box">
-            <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" onChange={handleFileChange} disabled={loading} />
-            <div className="upload-circle"><Upload size={27} /></div>
-            <h3>{t.upload}</h3><p>{t.formats}</p><small>{t.max}</small>
+            <input
+              type="file"
+              accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
+              onChange={handleFileChange}
+              disabled={loading}
+            />
+
+            <div className="upload-circle">
+              <Upload size={27} />
+            </div>
+
+            <h3>{t.upload}</h3>
+            <p>{t.formats}</p>
+            <small>{t.max}</small>
           </label>
+
           <div className="report-language-field">
             <label htmlFor="report-language">{t.language}</label>
-            <select id="report-language" value={language} onChange={(event) => setLanguage(event.target.value)} disabled={loading}>
-              <option>English</option><option>Hindi</option><option>Hinglish</option>
+
+            <select
+              id="report-language"
+              value={explanationLanguage}
+              onChange={(event) => setExplanationLanguage(event.target.value)}
+              disabled={loading}
+            >
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
             </select>
           </div>
-          {uploadNotice && <div className="upload-notice"><AlertCircle size={18} /><span>{uploadNotice}</span></div>}
-          {imagePreview && <div className="report-image-preview-wrap"><img className="report-image-preview" src={imagePreview} alt="Uploaded medical report" /></div>}
-          {file && (
-            <div className="file-preview">
-              <div className="file-icon"><FileText size={22} /></div>
-              <div className="file-details"><strong>{file.name}</strong><span>{getFileSize(file.size)} · {file.name.split(".").pop()?.toUpperCase()} report</span></div>
-              <button type="button" className="remove-btn" onClick={removeFile} disabled={loading} aria-label="Remove report file"><X size={17} /></button>
+
+          {uploadNotice && (
+            <div className="upload-notice">
+              <AlertCircle size={18} />
+              <span>{uploadNotice}</span>
             </div>
           )}
-          {file && <button type="button" className="analyze-text-btn" onClick={() => submit("file")} disabled={loading}><Search size={16} /> {t.fileAnalyze}</button>}
+
+          {imagePreview && (
+            <div className="report-image-preview-wrap">
+              <img
+                className="report-image-preview"
+                src={imagePreview}
+                alt="Uploaded medical report"
+              />
+            </div>
+          )}
+
+          {file && (
+            <div className="file-preview">
+              <div className="file-icon">
+                <FileText size={22} />
+              </div>
+
+              <div className="file-details">
+                <strong>{file.name}</strong>
+                <span>
+                  {getFileSize(file.size)} · {file.name.split(".").pop()?.toUpperCase()} report
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="remove-btn"
+                onClick={removeFile}
+                disabled={loading}
+                aria-label="Remove report file"
+              >
+                <X size={17} />
+              </button>
+            </div>
+          )}
+
+          {file && (
+            <button
+              type="button"
+              className="analyze-text-btn"
+              onClick={() => submit("file")}
+              disabled={loading}
+            >
+              <Search size={16} /> {t.fileAnalyze}
+            </button>
+          )}
+
           <div className="report-text-entry">
-            <label htmlFor="report-text-input">{t.textLabel} <span>{t.languageHint}</span></label>
-            <textarea id="report-text-input" value={reportInput} onChange={(event) => setReportInput(event.target.value)} placeholder={t.placeholder} rows="5" disabled={loading} />
-            <button type="button" className="analyze-text-btn" onClick={() => submit("text")} disabled={loading}><Search size={16} /> {t.textAnalyze}</button>
+            <label htmlFor="report-text-input">
+              {t.textLabel} <span>{t.languageHint}</span>
+            </label>
+
+            <textarea
+              id="report-text-input"
+              value={reportInput}
+              onChange={(event) => setReportInput(event.target.value)}
+              placeholder={t.placeholder}
+              rows="5"
+              disabled={loading}
+            />
+
+            <button
+              type="button"
+              className="analyze-text-btn"
+              onClick={() => submit("text")}
+              disabled={loading}
+            >
+              <Search size={16} /> {t.textAnalyze}
+            </button>
           </div>
-          {loading && <div className="loading-box" role="status" aria-live="polite"><Loader2 size={20} className="spin" /><div><strong>{t.loading}</strong><span>{analyzingFile ? t.loadingFileDetail : t.loadingDetail}</span></div></div>}
-          {error && <div className="error-box" role="alert"><AlertCircle size={19} /><span>{error}</span></div>}
+
+          {loading && (
+            <div className="loading-box" role="status" aria-live="polite">
+              <Loader2 size={20} className="spin" />
+
+              <div>
+                <strong>{t.loading}</strong>
+                <span>
+                  {analyzingFile ? t.loadingFileDetail : t.loadingDetail}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <div className="error-box" role="alert">
+              <AlertCircle size={19} />
+              <span>{error}</span>
+            </div>
+          )}
         </section>
 
         {values.length > 0 && (
           <>
             <section className="report-card">
-              <div className="report-card-header"><div><span>{t.step2}</span><h2>{t.values}</h2></div><Activity size={23} className="green-icon" /></div>
+              <div className="report-card-header">
+                <div>
+                  <span>{t.step2}</span>
+                  <h2>{t.values}</h2>
+                </div>
+                <Activity size={23} className="green-icon" />
+              </div>
+
               <div className="values-grid">
                 {values.map((item) => (
                   <div className="value-card" key={item.name}>
-                    <div className="value-card-top"><div className="value-icon"><Droplets size={17} /></div>{item.status === "Normal" ? <CheckCircle2 size={16} className="value-check" /> : <AlertCircle size={16} className="value-check" />}</div>
-                    <span>{item.name}</span><strong>{item.value}{item.unit ? ` ${item.unit}` : ""}</strong>
-                    <em>{localizedStatus(item.status, t)} · {referenceLabel(item.reference, t)}</em>
+                    <div className="value-card-top">
+                      <div className="value-icon">
+                        <Droplets size={17} />
+                      </div>
+
+                      {item.status === "Normal"
+                        ? <CheckCircle2 size={16} className="value-check" />
+                        : <AlertCircle size={16} className="value-check" />}
+                    </div>
+
+                    <span>{item.name}</span>
+
+                    <strong>
+                      {item.value}{item.unit ? ` ${item.unit}` : ""}
+                    </strong>
+
+                    <em>
+                      {localizedStatus(item.status, t)} · {referenceLabel(item.reference, t)}
+                    </em>
+
                     {!item.unit && <small>{t.unitUnavailable}</small>}
                   </div>
                 ))}
               </div>
             </section>
+
             <section className="report-card">
-              <div className="report-card-header"><div><span>{t.step3}</span><h2>{t.explanations}</h2></div><Search size={23} className="green-icon" /></div>
+              <div className="report-card-header">
+                <div>
+                  <span>{t.step3}</span>
+                  <h2>{t.explanations}</h2>
+                </div>
+                <Search size={23} className="green-icon" />
+              </div>
+
               <div className="summary-list">
                 {values.map((item) => (
-                  <article className={`summary-item ${item.status === "Normal" ? "success" : item.status === "High" || item.status === "Low" ? "warning" : "info"}`} key={item.name}>
-                    {item.status === "Normal" ? <CheckCircle2 size={19} /> : <AlertCircle size={19} />}
-                    <div><strong>{item.name}: {localizedStatus(item.status, t)}</strong>
-                      <p>{t.value}: {item.value}{item.unit ? ` ${item.unit}` : ""} · {t.reference}: {referenceLabel(item.reference, t)}</p>
+                  <article
+                    className={`summary-item ${
+                      item.status === "Normal"
+                        ? "success"
+                        : item.status === "High" || item.status === "Low"
+                          ? "warning"
+                          : "info"
+                    }`}
+                    key={item.name}
+                  >
+                    {item.status === "Normal"
+                      ? <CheckCircle2 size={19} />
+                      : <AlertCircle size={19} />}
+
+                    <div>
+                      <strong>
+                        {item.name}: {localizedStatus(item.status, t)}
+                      </strong>
+
+                      <p>
+                        {t.value}: {item.value}{item.unit ? ` ${item.unit}` : ""}
+                        {" · "}
+                        {t.reference}: {referenceLabel(item.reference, t)}
+                      </p>
+
                       {item.explanation && <p>{item.explanation}</p>}
                     </div>
                   </article>
                 ))}
               </div>
-              <div className="medical-note"><AlertCircle size={18} /><p>{t.medicalNote}</p></div>
-              {resultLanguage && language !== resultLanguage && <div className="upload-notice" role="status">{t.resultsLanguage(resultLanguage)}</div>}
+
+              <div className="medical-note">
+                <AlertCircle size={18} />
+                <p>{t.medicalNote}</p>
+              </div>
+
+              {resultLanguage && explanationLanguage !== resultLanguage && (
+                <div className="upload-notice" role="status">
+                  {t.resultsLanguage(resultLanguage)}
+                </div>
+              )}
             </section>
           </>
         )}

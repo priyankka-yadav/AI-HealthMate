@@ -1,5 +1,6 @@
 const API_BASE_URL = (
-  import.meta.env.VITE_MEDICINE_API_URL || "http://127.0.0.1:8002"
+  import.meta.env.VITE_MEDICINE_API_URL ||
+  (import.meta.env.DEV ? "" : window.location.origin)
 ).replace(/\/$/, "");
 
 async function parseResponse(response) {

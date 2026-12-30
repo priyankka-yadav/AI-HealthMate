@@ -1,0 +1,23 @@
+V2 DISEASE MODEL COMPATIBILITY REPORT
+=====================================
+
+Scope: Member 3/disease2 detailed/uncommon disease prediction only.
+
+V2 model artifact: models/v2/disease_prediction_model.pkl
+Type: OneVsRestClassifier with LogisticRegression base estimators.
+Artifact validation: 413 estimators, 413 saved encoder classes, and 377 input features.
+Label ordering: v2 encoder classes match the existing saved encoder exactly: True.
+Feature order: v2 symptom_list.txt matches the existing 377 symptom order exactly: True.
+Existing disease symptom profiles: shape (413, 377); their 413-row order remains aligned because the labels and encoder are unchanged.
+
+API compatibility: the existing src/predict.py expects a fitted estimator exposing estimators_, one binary estimator per label, and reads each estimator's positive class score. V2 satisfies these structural checks and produces the same 413 class indices. Existing top-three ranking and specialist mapping inputs remain compatible because no labels were added or renamed.
+
+Activation status: NOT ACTIVE. src/predict.py still points to models/disease_prediction_model.pkl; v2 is saved separately under models/v2/ and was not wired into app.py or api.py. No API or UI files were edited.
+
+Operational caveat: the v2 model was trained using 70% of rows from a grouped split, while existing profiles were built from the original training split. Since class order and the 377 features are identical, shape/index compatibility holds, but profiles are not recomputed for v2. Their use in symptom_match should be revalidated before any activation.
+
+Model scores: independent OvR ranking scores, not calibrated probabilities. No calibration was performed.
+
+Original-artifact check: SHA-256 values for the raw dataset, cleaned dataset, symptom list, production model, production encoder, and split metadata match the audit-time fingerprints: True.
+
+No production artifacts, datasets, API/UI files, or common-disease files were modified by this evaluation task.

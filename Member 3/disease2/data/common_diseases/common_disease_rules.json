@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "title": "Common symptom-pattern rules",
+  "disclaimer": "These rules identify symptom overlaps only. They do not diagnose a condition or calculate medical probabilities.",
+  "symptoms": [
+    "fever",
+    "cough",
+    "runny nose",
+    "blocked nose",
+    "sneezing",
+    "sore throat",
+    "throat irritation",
+    "headache",
+    "nausea",
+    "vomiting",
+    "diarrhea",
+    "abdominal cramps",
+    "fatigue",
+    "chills",
+    "body aches",
+    "sensitivity to light",
+    "sensitivity to sound"
+  ],
+  "conditions": [
+    {
+      "id": "common-cold-pattern",
+      "name": "Common cold-like pattern",
+      "summary": "Nasal symptoms together with cough or a sore throat can overlap with a common cold. Similar symptoms can have other causes.",
+      "specialist": "General Physician (initial assessment)",
+      "required_groups": ["nasal", "throat_or_cough"],
+      "groups": [
+        {
+          "id": "nasal",
+          "label": "runny or blocked nose, or sneezing",
+          "any_of": ["runny nose", "blocked nose", "sneezing"]
+        },
+        {
+          "id": "throat_or_cough",
+          "label": "cough or sore throat",
+          "any_of": ["cough", "sore throat", "throat irritation"]
+        },
+        {
+          "id": "constitutional",
+          "label": "fatigue, fever, or body aches",
+          "any_of": ["fatigue", "fever", "body aches"]
+        }
+      ],
+      "source_ids": ["nhs-common-cold"]
+    },
+    {
+      "id": "flu-like-pattern",
+      "name": "Flu-like illness pattern",
+      "summary": "A respiratory symptom plus a systemic symptom can occur with flu, but symptoms overlap with other illnesses and cannot confirm influenza.",
+      "specialist": "General Physician (initial assessment)",
+      "required_groups": ["respiratory", "systemic"],
+      "groups": [
+        {
+          "id": "respiratory",
+          "label": "cough, sore throat, or nasal symptom",
+          "any_of": ["cough", "sore throat", "throat irritation", "runny nose", "blocked nose"]
+        },
+        {
+          "id": "systemic",
+          "label": "fever, chills, body aches, headache, or fatigue",
+          "any_of": ["fever", "chills", "body aches", "headache", "fatigue"]
+        },
+        {
+          "id": "gastrointestinal",
+          "label": "nausea, vomiting, or diarrhea",
+          "any_of": ["nausea", "vomiting", "diarrhea"]
+        }
+      ],
+      "source_ids": ["cdc-flu-symptoms", "cdc-flu-diagnosis"]
+    },
+    {
+      "id": "gastroenteritis-pattern",
+      "name": "Gastroenteritis-like symptom pattern",
+      "summary": "Diarrhea or vomiting together with nausea or abdominal cramps can occur with gastroenteritis. Many causes are possible.",
+      "specialist": "General Physician (initial assessment)",
+      "required_groups": ["diarrhea_or_vomiting", "associated_gastrointestinal"],
+      "groups": [
+        {
+          "id": "diarrhea_or_vomiting",
+          "label": "diarrhea or vomiting",
+          "any_of": ["diarrhea", "vomiting"]
+        },
+        {
+          "id": "associated_gastrointestinal",
+          "label": "nausea or abdominal cramps",
+          "any_of": ["nausea", "abdominal cramps"]
+        },
+        {
+          "id": "fever",
+          "label": "fever",
+          "any_of": ["fever"]
+        }
+      ],
+      "source_ids": ["medlineplus-gastroenteritis"]
+    },
+    {
+      "id": "migraine-like-pattern",
+      "name": "Migraine-like symptom pattern",
+      "summary": "Headache with nausea, vomiting, or sensitivity to light or sound can overlap with migraine. The rule cannot assess headache severity, duration, or other causes.",
+      "specialist": "General Physician (initial assessment)",
+      "required_groups": ["headache", "associated_migraine_symptom"],
+      "groups": [
+        {
+          "id": "headache",
+          "label": "headache",
+          "any_of": ["headache"]
+        },
+        {
+          "id": "associated_migraine_symptom",
+          "label": "nausea, vomiting, or sensitivity to light or sound",
+          "any_of": ["nausea", "vomiting", "sensitivity to light", "sensitivity to sound"]
+        },
+        {
+          "id": "fatigue",
+          "label": "fatigue",
+          "any_of": ["fatigue"]
+        }
+      ],
+      "source_ids": ["nhs-migraine"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nhs-common-cold",
+      "title": "Common cold",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/common-cold/",
+      "supports": "Common cold symptom overlap including runny or blocked nose, sneezing, sore throat, cough, and fatigue; advises GP assessment for worsening or persistent symptoms."
+    },
+    {
+      "id": "cdc-flu-symptoms",
+      "title": "Signs and Symptoms of Flu",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/",
+      "supports": "Flu symptom groups include fever or chills, cough, sore throat, runny or stuffy nose, body aches, headache, and fatigue; not everyone has fever."
+    },
+    {
+      "id": "cdc-flu-diagnosis",
+      "title": "Diagnosis for Flu",
+      "organization": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/flu/about/qa/testing.htm",
+      "supports": "Flu symptoms overlap with other respiratory illnesses; symptoms alone cannot confirm flu, and testing can detect influenza viruses."
+    },
+    {
+      "id": "medlineplus-gastroenteritis",
+      "title": "Gastroenteritis",
+      "organization": "MedlinePlus, U.S. National Library of Medicine",
+      "url": "https://medlineplus.gov/gastroenteritis.html",
+      "supports": "Gastroenteritis symptoms may include diarrhea, abdominal pain or cramping, nausea, vomiting, and sometimes fever; many different causes are possible."
+    },
+    {
+      "id": "nhs-migraine",
+      "title": "Migraine",
+      "organization": "NHS",
+      "url": "https://www.nhs.uk/conditions/migraine/",
+      "supports": "Migraine symptom groups include headache, nausea or vomiting, and sensitivity to light or sound; recommends GP assessment for severe, worsening, or difficult-to-control attacks."
+    }
+  ]
+}

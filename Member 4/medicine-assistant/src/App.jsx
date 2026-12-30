@@ -1,20 +1,52 @@
 import { useState } from "react";
 import "./App.css";
-import { searchMedicineData } from "./data/medicines";
+import { medicineData } from "./data/medicines";
 
 function App() {
   const [search, setSearch] = useState("");
   const [selectedMedicine, setSelectedMedicine] = useState(null);
 
-  const handleSearch = (event) => {
-  if (event.key === "Enter") {
-    const medicine = searchMedicineData(search)[0];
+  // Show medicines whose names start with the entered letters
+  const filteredMedicines = medicineData.filter((medicine) =>
+    medicine.name.toLowerCase().startsWith(search.trim().toLowerCase())
+  );
 
-    if (medicine) {
-      setSelectedMedicine(medicine);
-    }
-  }
+  // Select a medicine from the suggestion list
+  const handleSelect = (medicine) => {
+    setSelectedMedicine(medicine);
+    setSearch(medicine.name);
   };
+
+  // Handle Enter key
+  const handleSearch = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+
+      const exactMatch = medicineData.find(
+        (item) =>
+          item.name.toLowerCase() === search.trim().toLowerCase()
+      );
+
+      if (exactMatch) {
+        handleSelect(exactMatch);
+      } else if (filteredMedicines.length > 0) {
+        handleSelect(filteredMedicines[0]);
+      }
+    }
+  };
+
+  // Handle Search button
+  const handleSearchClick = () => {
+    if (filteredMedicines.length > 0) {
+      const exactMatch = medicineData.find(
+        (item) =>
+          item.name.toLowerCase() === search.trim().toLowerCase()
+      );
+
+      handleSelect(exactMatch || filteredMedicines[0]);
+    }
+  };
+
   return (
     <div className="app">
       <header className="header">
@@ -34,22 +66,48 @@ function App() {
           <h2>🔎 Search Medicine</h2>
 
           <div className="search-box">
-            <input
-              type="text"
-              placeholder="Enter medicine name..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              onKeyDown={handleSearch}
-            />
+            <div className="medicine-input-wrapper">
+              <input
+                type="text"
+                placeholder="Type a letter or medicine name..."
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setSelectedMedicine(null);
+                }}
+                onKeyDown={handleSearch}
+              />
 
-            <button onClick={() => setSearch(search.trim())}>
-                  🔍 Search
+              {/* Medicine suggestions */}
+              {search.trim() !== "" && !selectedMedicine && (
+                <div className="suggestions-list">
+                  {filteredMedicines.length > 0 ? (
+                    filteredMedicines.map((medicine, index) => (
+                      <button
+                        type="button"
+                        className="suggestion-item"
+                        key={`${medicine.name}-${index}`}
+                        onClick={() => handleSelect(medicine)}
+                      >
+                        💊 {medicine.name}
+                      </button>
+                    ))
+                  ) : (
+                    <div className="no-suggestions">
+                      No matching medicines found.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <button onClick={handleSearchClick}>
+              🔍 Search
             </button>
           </div>
-          </section>
-        <section className="content-section">
-          
+        </section>
 
+        <section className="content-section">
           <div className="details-panel">
             {selectedMedicine ? (
               <>
@@ -64,7 +122,6 @@ function App() {
 
                 <div className="info-card">
                   <h3>🩺 Common Uses</h3>
-
                   <ul>
                     {selectedMedicine.uses.map((use) => (
                       <li key={use}>{use}</li>
@@ -74,7 +131,6 @@ function App() {
 
                 <div className="info-card">
                   <h3>⚠️ Common Side Effects</h3>
-
                   <ul>
                     {selectedMedicine.sideEffects.map((effect) => (
                       <li key={effect}>{effect}</li>
@@ -89,56 +145,52 @@ function App() {
 
                 <div className="info-card">
                   <h3>🔄 Interaction Information</h3>
-
                   <ul>
                     {selectedMedicine.interactions.map((interaction) => (
                       <li key={interaction}>{interaction}</li>
                     ))}
                   </ul>
                 </div>
-                
+
                 {selectedMedicine.administration && (
                   <div className="info-card">
-                   <h3>💊 How to Take</h3>
-                   <p>{selectedMedicine.administration}</p>
+                    <h3>💊 How to Take</h3>
+                    <p>{selectedMedicine.administration}</p>
                   </div>
                 )}
 
                 {selectedMedicine.whenToSeekHelp && (
                   <div className="info-card">
-                   <h3>🚨 When to Seek Medical Help</h3>
-                   <p>{selectedMedicine.whenToSeekHelp}</p>
+                    <h3>🚨 When to Seek Medical Help</h3>
+                    <p>{selectedMedicine.whenToSeekHelp}</p>
                   </div>
                 )}
 
-                 {selectedMedicine.prescription && (
-                    <div className="info-card">
-                     <h3>📋 Prescription Information</h3>
-                     <p>{selectedMedicine.prescription}</p>
-                    </div>
+                {selectedMedicine.prescription && (
+                  <div className="info-card">
+                    <h3>📋 Prescription Information</h3>
+                    <p>{selectedMedicine.prescription}</p>
+                  </div>
                 )}
-
               </>
             ) : (
-              
-          <div className="select-message">
-            <div className="select-icon">💊</div>
+              <div className="select-message">
+                <div className="select-icon">💊</div>
 
-            <h2>Search a Medicine</h2>
+                <h2>Search a Medicine</h2>
 
-            <p>
-              Enter a medicine name in the search bar above to view
-              its uses, side effects, precautions, and interactions.
-            </p>
-          </div>
-
+                <p>
+                  Enter a letter or medicine name in the search bar.
+                  Select a medicine from the suggestions to view its
+                  uses, side effects, precautions, and interactions.
+                </p>
+              </div>
             )}
           </div>
         </section>
 
         <section className="disclaimer">
           <h3>⚕️ Medical Disclaimer</h3>
-
           <p>
             This Medicine Assistant provides general educational information
             only. It does not provide medical diagnosis or prescribe

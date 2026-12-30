@@ -1,5 +1,9 @@
+// In development, use Vite's same-origin /api proxy. This avoids browser CORS
+// failures when Vite selects a port other than 5173. Production can set
+// VITE_ACCOUNT_API_URL to an API origin, or route /api through its web server.
 const API_BASE_URL = (
-  import.meta.env.VITE_ACCOUNT_API_URL || "http://127.0.0.1:8003"
+  import.meta.env.VITE_ACCOUNT_API_URL ||
+  (import.meta.env.DEV ? "" : window.location.origin)
 ).replace(/\/$/, "");
 
 const TOKEN_KEY = "healthmate_access_token";
@@ -52,7 +56,11 @@ export async function accountRequest(
     }
     const detail = typeof payload.detail === "string"
       ? payload.detail
-      : "The account request failed.";
+      : Array.isArray(payload.detail)
+        ? payload.detail.map((item) => item.msg).filter(Boolean).join(" ")
+        : response.status >= 500
+          ? "The account service encountered an error. Please try again shortly."
+          : "The account request failed. Please check your details and try again.";
     const error = new Error(detail);
     error.status = response.status;
     throw error;

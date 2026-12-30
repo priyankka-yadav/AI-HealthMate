@@ -1,0 +1,533 @@
+CURRENT SAVED DISEASE MODEL — COMPREHENSIVE EVALUATION
+==================================================================
+Generated: 2026-11-14T10:16:54.881316+05:30
+Model: sklearn.multiclass.OneVsRestClassifier using 413 OvR Logistic Regression estimators
+Dataset: C:\Users\admin\Desktop\Minor_Project\Member 3\disease2\data\cleaned_dataset\cleaned_disease_symptom_dataset.csv
+Split: stratified 80/20, random_state=42, reconstructed from the training script
+Samples: 36891 test; 147563 reconstructed train; 413/413 classes represented
+Preprocessing: symptom_list.txt feature order (377 features), fillna(0), float32; saved LabelEncoder
+Ranking: per-estimator positive-class predict_proba ranking scores; ranking scores are not calibrated medical probabilities.
+
+CLASSIFICATION METRICS
+Accuracy: 84.2238%
+Balanced accuracy: 86.7379%
+MCC: 0.841715
+Cohen's kappa: 0.841661
+Hamming loss: 0.157762
+Correct / incorrect: 31071 / 5820
+
+TOP-K ACCURACY
+Top-1: 84.2238%
+Top-3: 95.4325%
+Top-5: 97.9073%
+
+PRECISION / RECALL / F1
+Precision: macro=80.8192% | micro=84.2238% | weighted=86.2180%
+Recall: macro=86.7379% | micro=84.2238% | weighted=84.2238%
+F1: macro=82.6401% | micro=84.2238% | weighted=84.4450%
+
+MOST FREQUENTLY CONFUSED DISEASE PAIRS (combined both directions)
+ 1. infectious gastroenteritis ↔ noninfectious gastroenteritis: 96 (1→2 41; 2→1 55)
+ 2. kidney stone ↔ pyelonephritis: 42 (1→2 17; 2→1 25)
+ 3. personality disorder ↔ schizophrenia: 40 (1→2 11; 2→1 29)
+ 4. skin disorder ↔ skin polyp: 40 (1→2 3; 2→1 37)
+ 5. conjunctivitis ↔ conjunctivitis due to virus: 38 (1→2 17; 2→1 21)
+ 6. psychotic disorder ↔ schizophrenia: 38 (1→2 14; 2→1 24)
+ 7. acute bronchospasm ↔ pneumonia: 37 (1→2 0; 2→1 37)
+ 8. seborrheic keratosis ↔ skin pigmentation disorder: 37 (1→2 22; 2→1 15)
+ 9. acute bronchitis ↔ chronic obstructive pulmonary disease (copd): 36 (1→2 34; 2→1 2)
+10. gum disease ↔ tooth disorder: 36 (1→2 32; 2→1 4)
+11. corneal disorder ↔ dry eye of unknown cause: 33 (1→2 3; 2→1 30)
+12. degenerative disc disease ↔ spinal stenosis: 33 (1→2 10; 2→1 23)
+13. asthma ↔ chronic obstructive pulmonary disease (copd): 31 (1→2 8; 2→1 23)
+14. cholecystitis ↔ gallstone: 31 (1→2 29; 2→1 2)
+15. marijuana abuse ↔ personality disorder: 30 (1→2 30; 2→1 0)
+16. cystitis ↔ temporary or benign blood in urine: 28 (1→2 17; 2→1 11)
+17. skin pigmentation disorder ↔ skin polyp: 28 (1→2 10; 2→1 18)
+18. bladder disorder ↔ cystitis: 27 (1→2 0; 2→1 27)
+19. bladder disorder ↔ temporary or benign blood in urine: 27 (1→2 0; 2→1 27)
+20. dental caries ↔ tooth abscess: 27 (1→2 27; 2→1 0)
+
+10 DISEASES WITH MOST MISCLASSIFIED TEST SAMPLES
+ 1. skin polyp: 137 errors / support 161; most often predicted skin disorder (37)
+ 2. skin pigmentation disorder: 107 errors / support 161; most often predicted seborrheic keratosis (15)
+ 3. dry eye of unknown cause: 101 errors / support 157; most often predicted corneal disorder (30)
+ 4. seborrheic keratosis: 99 errors / support 156; most often predicted skin pigmentation disorder (22)
+ 5. marijuana abuse: 95 errors / support 242; most often predicted personality disorder (30)
+ 6. spinal stenosis: 95 errors / support 241; most often predicted degenerative disc disease (23)
+ 7. spondylosis: 85 errors / support 243; most often predicted neuralgia (22)
+ 8. psychotic disorder: 84 errors / support 160; most often predicted post-traumatic stress disorder (ptsd) (15)
+ 9. noninfectious gastroenteritis: 82 errors / support 241; most often predicted infectious gastroenteritis (55)
+10. personality disorder: 82 errors / support 163; most often predicted post-traumatic stress disorder (ptsd) (17)
+
+LOWEST RECALL (up to 20 classes)
+skin polyp: recall=0.149068, F1=0.230769, support=161
+skin pigmentation disorder: recall=0.335404, F1=0.389892, support=161
+dry eye of unknown cause: recall=0.356688, F1=0.518519, support=157
+seborrheic keratosis: recall=0.365385, F1=0.402827, support=156
+corneal disorder: recall=0.400000, F1=0.471910, support=105
+vitreous degeneration: recall=0.411765, F1=0.350000, support=34
+post-traumatic stress disorder (ptsd): recall=0.448980, F1=0.405530, support=98
+psychotic disorder: recall=0.475000, F1=0.571429, support=160
+schizophrenia: recall=0.493827, F1=0.594796, support=162
+personality disorder: recall=0.496933, F1=0.524272, support=163
+skin disorder: recall=0.509615, F1=0.398496, support=104
+acute glaucoma: recall=0.533333, F1=0.395062, support=30
+sick sinus syndrome: recall=0.541667, F1=0.500000, support=24
+skin cancer: recall=0.548077, F1=0.540284, support=104
+kidney stone: recall=0.575949, F1=0.631944, support=158
+depression: recall=0.596386, F1=0.747170, support=166
+pyelonephritis: recall=0.602484, F1=0.692857, support=161
+spinal stenosis: recall=0.605809, F1=0.717445, support=241
+marijuana abuse: recall=0.607438, F1=0.748092, support=242
+cataract: recall=0.618557, F1=0.722892, support=97
+
+LOWEST F1 (up to 20 classes)
+skin polyp: F1=0.230769, recall=0.149068, support=161
+vitreous degeneration: F1=0.350000, recall=0.411765, support=34
+gastroparesis: F1=0.370370, recall=0.666667, support=15
+scar: F1=0.378378, recall=0.777778, support=18
+skin pigmentation disorder: F1=0.389892, recall=0.335404, support=161
+acute glaucoma: F1=0.395062, recall=0.533333, support=30
+impulse control disorder: F1=0.396226, recall=0.636364, support=33
+skin disorder: F1=0.398496, recall=0.509615, support=104
+seborrheic keratosis: F1=0.402827, recall=0.365385, support=156
+retinal detachment: F1=0.403670, recall=0.709677, support=31
+post-traumatic stress disorder (ptsd): F1=0.405530, recall=0.448980, support=98
+pulmonary fibrosis: F1=0.454545, recall=0.769231, support=13
+pterygium: F1=0.459016, recall=0.933333, support=15
+corneal disorder: F1=0.471910, recall=0.400000, support=105
+foreign body in the eye: F1=0.495575, recall=0.903226, support=31
+sick sinus syndrome: F1=0.500000, recall=0.541667, support=24
+thoracic aortic aneurysm: F1=0.508475, recall=0.882353, support=17
+bladder disorder: F1=0.511364, recall=0.737705, support=61
+dry eye of unknown cause: F1=0.518519, recall=0.356688, support=157
+substance-related mental disorder: F1=0.518519, recall=0.777778, support=18
+
+PER-CLASS METRICS
+Disease | Precision | Recall | F1 | Support | Misclassified
+abdominal hernia | 0.960000 | 0.905660 | 0.932039 | 53 | 5
+abscess of nose | 0.444444 | 0.933333 | 0.602151 | 30 | 2
+abscess of the pharynx | 0.744186 | 0.969697 | 0.842105 | 33 | 1
+acne | 0.509804 | 0.852459 | 0.638037 | 61 | 9
+actinic keratosis | 0.955752 | 0.666667 | 0.785455 | 162 | 54
+acute bronchiolitis | 0.968750 | 0.900415 | 0.933333 | 241 | 24
+acute bronchitis | 0.975904 | 0.666667 | 0.792176 | 243 | 81
+acute bronchospasm | 0.635870 | 0.722222 | 0.676301 | 162 | 45
+acute glaucoma | 0.313725 | 0.533333 | 0.395062 | 30 | 14
+acute kidney injury | 1.000000 | 0.956790 | 0.977918 | 162 | 7
+acute otitis media | 0.673611 | 0.906542 | 0.772908 | 107 | 10
+acute pancreatitis | 0.879668 | 0.879668 | 0.879668 | 241 | 29
+acute respiratory distress syndrome (ards) | 0.800000 | 0.933333 | 0.861538 | 60 | 4
+acute sinusitis | 0.867550 | 0.789157 | 0.826498 | 166 | 35
+acute stress reaction | 0.907407 | 0.918750 | 0.913043 | 160 | 13
+adjustment reaction | 0.568421 | 0.870968 | 0.687898 | 62 | 8
+alcohol abuse | 0.780822 | 0.904762 | 0.838235 | 63 | 6
+alcohol intoxication | 0.756098 | 0.968750 | 0.849315 | 32 | 1
+alcohol withdrawal | 0.951923 | 0.951923 | 0.951923 | 104 | 5
+alcoholic liver disease | 0.850000 | 0.850000 | 0.850000 | 20 | 3
+allergy | 0.955696 | 0.937888 | 0.946708 | 161 | 10
+alopecia | 0.588235 | 0.857143 | 0.697674 | 35 | 5
+alzheimer disease | 0.941176 | 0.941176 | 0.941176 | 34 | 2
+anal fissure | 0.923077 | 0.857143 | 0.888889 | 28 | 4
+anemia | 0.909091 | 0.967742 | 0.937500 | 31 | 1
+angina | 1.000000 | 0.909091 | 0.952381 | 165 | 15
+ankylosing spondylitis | 0.865979 | 0.875000 | 0.870466 | 96 | 12
+anxiety | 0.972222 | 0.875000 | 0.921053 | 240 | 30
+aortic valve disease | 0.879310 | 0.894737 | 0.886957 | 57 | 6
+aphthous ulcer | 0.884615 | 0.851852 | 0.867925 | 27 | 4
+appendicitis | 0.915385 | 0.734568 | 0.815068 | 162 | 43
+arrhythmia | 0.656250 | 0.840000 | 0.736842 | 25 | 4
+arthritis of the hip | 0.978448 | 0.938017 | 0.957806 | 242 | 15
+asperger syndrome | 0.756757 | 0.800000 | 0.777778 | 35 | 7
+asthma | 0.745763 | 0.809816 | 0.776471 | 163 | 31
+astigmatism | 0.468085 | 0.709677 | 0.564103 | 31 | 9
+athlete's foot | 0.491525 | 0.805556 | 0.610526 | 36 | 7
+atrial fibrillation | 0.526316 | 0.714286 | 0.606061 | 14 | 4
+atrial flutter | 0.694444 | 0.925926 | 0.793651 | 27 | 2
+atrophic skin condition | 0.618421 | 0.824561 | 0.706767 | 57 | 10
+atrophic vaginitis | 0.758621 | 0.687500 | 0.721311 | 32 | 10
+attention deficit hyperactivity disorder (adhd) | 0.721519 | 0.919355 | 0.808511 | 62 | 5
+autism | 0.916667 | 0.901639 | 0.909091 | 61 | 6
+balanitis | 0.966667 | 0.966667 | 0.966667 | 60 | 2
+bell palsy | 0.944954 | 0.962617 | 0.953704 | 107 | 4
+benign kidney cyst | 0.789474 | 0.833333 | 0.810811 | 18 | 3
+benign paroxysmal positional vertical (bppv) | 0.946429 | 0.929825 | 0.938053 | 57 | 4
+benign prostatic hyperplasia (bph) | 1.000000 | 0.917012 | 0.956710 | 241 | 20
+benign vaginal discharge (leukorrhea) | 0.868421 | 0.942857 | 0.904110 | 105 | 6
+bipolar disorder | 0.606838 | 0.663551 | 0.633929 | 107 | 36
+bladder cancer | 0.800000 | 0.923077 | 0.857143 | 13 | 1
+bladder disorder | 0.391304 | 0.737705 | 0.511364 | 61 | 16
+bladder obstruction | 0.848485 | 0.903226 | 0.875000 | 31 | 3
+blepharitis | 0.834586 | 0.693750 | 0.757679 | 160 | 49
+bone disorder | 0.708333 | 0.944444 | 0.809524 | 18 | 1
+brachial neuritis | 0.838150 | 0.878788 | 0.857988 | 165 | 20
+brain cancer | 0.931034 | 0.964286 | 0.947368 | 28 | 1
+breast infection (mastitis) | 1.000000 | 1.000000 | 1.000000 | 62 | 0
+broken tooth | 0.842105 | 1.000000 | 0.914286 | 16 | 0
+bursitis | 0.987342 | 0.966942 | 0.977035 | 242 | 8
+callus | 0.657534 | 0.750000 | 0.700730 | 64 | 16
+cardiac arrest | 0.743590 | 0.935484 | 0.828571 | 31 | 2
+cardiomyopathy | 0.742857 | 0.838710 | 0.787879 | 31 | 5
+carpal tunnel syndrome | 0.928144 | 0.945122 | 0.936556 | 164 | 9
+cataract | 0.869565 | 0.618557 | 0.722892 | 97 | 37
+cellulitis or abscess of mouth | 0.916667 | 0.916667 | 0.916667 | 12 | 1
+cervicitis | 0.566038 | 0.810811 | 0.666667 | 37 | 7
+chalazion | 0.912621 | 0.895238 | 0.903846 | 105 | 11
+cholecystitis | 0.983957 | 0.763485 | 0.859813 | 241 | 57
+choledocholithiasis | 0.846154 | 0.948276 | 0.894309 | 58 | 3
+chronic back pain | 0.973510 | 0.913043 | 0.942308 | 161 | 14
+chronic constipation | 0.956522 | 0.800000 | 0.871287 | 165 | 33
+chronic glaucoma | 0.721649 | 0.673077 | 0.696517 | 104 | 34
+chronic knee pain | 0.742857 | 0.866667 | 0.800000 | 30 | 4
+chronic obstructive pulmonary disease (copd) | 0.654450 | 0.771605 | 0.708215 | 162 | 37
+chronic otitis media | 0.842975 | 0.980769 | 0.906667 | 104 | 2
+chronic pain disorder | 0.777778 | 0.858491 | 0.816143 | 106 | 15
+chronic pancreatitis | 0.700000 | 0.933333 | 0.800000 | 30 | 2
+chronic rheumatic fever | 0.520000 | 0.866667 | 0.650000 | 15 | 2
+chronic sinusitis | 0.752000 | 0.930693 | 0.831858 | 101 | 7
+cirrhosis | 1.000000 | 0.969697 | 0.984615 | 33 | 1
+cold sore | 0.937500 | 0.937500 | 0.937500 | 16 | 1
+colonic polyp | 0.681818 | 0.882353 | 0.769231 | 34 | 4
+common cold | 0.888158 | 0.828221 | 0.857143 | 163 | 28
+complex regional pain syndrome | 0.949309 | 0.844262 | 0.893709 | 244 | 38
+concussion | 0.987179 | 0.970588 | 0.978814 | 238 | 7
+conduct disorder | 0.873874 | 0.941748 | 0.906542 | 103 | 6
+conductive hearing loss | 0.956522 | 0.907216 | 0.931217 | 97 | 9
+conjunctivitis | 0.825581 | 0.860606 | 0.842730 | 165 | 23
+conjunctivitis due to allergy | 0.977376 | 0.888889 | 0.931034 | 243 | 27
+conjunctivitis due to virus | 0.716981 | 0.730769 | 0.723810 | 104 | 28
+contact dermatitis | 0.792135 | 0.854545 | 0.822157 | 165 | 24
+cornea infection | 0.961832 | 0.773006 | 0.857143 | 163 | 37
+corneal abrasion | 0.487179 | 0.622951 | 0.546763 | 61 | 23
+corneal disorder | 0.575342 | 0.400000 | 0.471910 | 105 | 63
+coronary atherosclerosis | 0.548387 | 0.850000 | 0.666667 | 20 | 3
+cranial nerve palsy | 0.888889 | 0.941176 | 0.914286 | 34 | 2
+crohn disease | 0.588235 | 0.727273 | 0.650407 | 55 | 15
+croup | 0.900000 | 0.782609 | 0.837209 | 161 | 35
+cystitis | 0.917526 | 0.729508 | 0.812785 | 244 | 66
+de quervain disease | 0.571429 | 1.000000 | 0.727273 | 12 | 0
+deep vein thrombosis (dvt) | 0.888889 | 0.888889 | 0.888889 | 18 | 2
+degenerative disc disease | 0.694805 | 0.660494 | 0.677215 | 162 | 55
+delirium | 0.930233 | 0.869565 | 0.898876 | 92 | 12
+dementia | 0.666667 | 0.971429 | 0.790698 | 35 | 1
+dental caries | 0.967442 | 0.877637 | 0.920354 | 237 | 29
+depression | 1.000000 | 0.596386 | 0.747170 | 166 | 67
+dermatitis due to sun exposure | 0.597403 | 0.779661 | 0.676471 | 59 | 13
+developmental disability | 0.937500 | 0.909091 | 0.923077 | 165 | 15
+deviated nasal septum | 0.938144 | 0.928571 | 0.933333 | 98 | 7
+diabetic ketoacidosis | 0.900901 | 0.952381 | 0.925926 | 105 | 5
+diabetic peripheral neuropathy | 0.814286 | 0.966102 | 0.883721 | 59 | 2
+diabetic retinopathy | 0.471910 | 0.711864 | 0.567568 | 59 | 17
+diaper rash | 0.993590 | 0.956790 | 0.974843 | 162 | 7
+dislocation of the elbow | 0.714286 | 0.769231 | 0.740741 | 13 | 3
+diverticulitis | 0.884000 | 0.909465 | 0.896552 | 243 | 22
+diverticulosis | 0.815534 | 0.807692 | 0.811594 | 104 | 20
+drug abuse | 0.954023 | 0.882979 | 0.917127 | 94 | 11
+drug abuse (cocaine) | 0.447059 | 0.883721 | 0.593750 | 43 | 5
+drug abuse (methamphetamine) | 0.769231 | 0.967742 | 0.857143 | 31 | 1
+drug abuse (opioids) | 0.633663 | 0.659794 | 0.646465 | 97 | 33
+drug poisoning due to medication | 0.791667 | 1.000000 | 0.883721 | 19 | 0
+drug reaction | 0.974684 | 0.950617 | 0.962500 | 162 | 8
+drug withdrawal | 0.764706 | 0.684211 | 0.722222 | 19 | 6
+dry eye of unknown cause | 0.949153 | 0.356688 | 0.518519 | 157 | 101
+dysthymic disorder | 0.753086 | 0.968254 | 0.847222 | 63 | 2
+ear drum damage | 0.986667 | 0.902439 | 0.942675 | 164 | 16
+ear wax impaction | 0.834951 | 0.811321 | 0.822967 | 106 | 20
+eating disorder | 0.952381 | 1.000000 | 0.975610 | 60 | 0
+ectopic pregnancy | 0.576923 | 0.857143 | 0.689655 | 35 | 5
+eczema | 0.895028 | 0.672199 | 0.767773 | 241 | 79
+endometriosis | 0.813559 | 0.905660 | 0.857143 | 53 | 5
+envenomation from spider or animal bite | 0.951613 | 0.983333 | 0.967213 | 60 | 1
+epididymitis | 0.953125 | 0.953125 | 0.953125 | 64 | 3
+epilepsy | 0.846154 | 1.000000 | 0.916667 | 11 | 0
+erectile dysfunction | 0.852632 | 0.843750 | 0.848168 | 96 | 15
+esophagitis | 0.982063 | 0.901235 | 0.939914 | 243 | 24
+essential tremor | 0.750000 | 1.000000 | 0.857143 | 15 | 0
+eustachian tube dysfunction (ear disorder) | 0.962500 | 0.950617 | 0.956522 | 162 | 8
+eye alignment disorder | 1.000000 | 0.965517 | 0.982456 | 58 | 2
+female genitalia infection | 1.000000 | 0.937500 | 0.967742 | 16 | 1
+fibromyalgia | 0.755102 | 0.732673 | 0.743719 | 101 | 27
+flu | 0.872549 | 0.855769 | 0.864078 | 104 | 15
+fluid overload | 0.680851 | 0.941176 | 0.790123 | 34 | 2
+food allergy | 0.885246 | 0.947368 | 0.915254 | 57 | 3
+foreign body in the eye | 0.341463 | 0.903226 | 0.495575 | 31 | 3
+foreign body in the throat | 0.933333 | 1.000000 | 0.965517 | 14 | 0
+fracture of the arm | 0.934211 | 0.910256 | 0.922078 | 78 | 7
+fracture of the facial bones | 0.983051 | 1.000000 | 0.991453 | 58 | 0
+fracture of the hand | 0.850000 | 0.850000 | 0.850000 | 20 | 3
+fracture of the leg | 0.910714 | 0.962264 | 0.935780 | 106 | 4
+fracture of the pelvis | 0.625000 | 0.882353 | 0.731707 | 17 | 2
+fracture of the rib | 0.980645 | 0.962025 | 0.971246 | 158 | 6
+fracture of the shoulder | 0.727273 | 0.941176 | 0.820513 | 17 | 1
+fracture of the vertebra | 0.966667 | 0.935484 | 0.950820 | 31 | 2
+fungal infection of the hair | 0.993976 | 0.681818 | 0.808824 | 242 | 77
+fungal infection of the skin | 0.639344 | 0.728972 | 0.681223 | 107 | 29
+gallstone | 0.759358 | 0.876543 | 0.813754 | 162 | 20
+ganglion cyst | 1.000000 | 0.990566 | 0.995261 | 106 | 1
+gastritis | 0.841584 | 0.809524 | 0.825243 | 105 | 20
+gastroduodenal ulcer | 0.872549 | 0.847619 | 0.859903 | 105 | 16
+gastroesophageal reflux disease (gerd) | 0.906250 | 0.966667 | 0.935484 | 60 | 2
+gastrointestinal hemorrhage | 0.990909 | 0.897119 | 0.941685 | 243 | 25
+gastroparesis | 0.256410 | 0.666667 | 0.370370 | 15 | 5
+genital herpes | 0.833333 | 0.937500 | 0.882353 | 16 | 1
+glaucoma | 0.581395 | 0.793651 | 0.671141 | 63 | 13
+gout | 0.978814 | 0.954545 | 0.966527 | 242 | 11
+graves disease | 0.857143 | 1.000000 | 0.923077 | 18 | 0
+gum disease | 0.952000 | 0.739130 | 0.832168 | 161 | 42
+gynecomastia | 1.000000 | 1.000000 | 1.000000 | 13 | 0
+head and neck cancer | 0.909091 | 0.909091 | 0.909091 | 33 | 3
+head injury | 0.857143 | 0.923077 | 0.888889 | 26 | 2
+headache after lumbar puncture | 0.625000 | 1.000000 | 0.769231 | 15 | 0
+heart attack | 0.945122 | 0.956790 | 0.950920 | 162 | 7
+heart block | 0.818182 | 0.852632 | 0.835052 | 95 | 14
+heart failure | 0.980000 | 0.901840 | 0.939297 | 163 | 16
+heat exhaustion | 0.634146 | 0.928571 | 0.753623 | 28 | 2
+hemangioma | 0.710526 | 0.786408 | 0.746544 | 103 | 22
+hemiplegia | 0.918033 | 0.903226 | 0.910569 | 62 | 6
+hemorrhoids | 0.993289 | 0.902439 | 0.945687 | 164 | 16
+hepatitis due to a toxin | 0.842105 | 0.969697 | 0.901408 | 33 | 1
+herniated disk | 0.789157 | 0.789157 | 0.789157 | 166 | 35
+herpangina | 0.907692 | 0.983333 | 0.944000 | 60 | 1
+hiatal hernia | 0.962733 | 0.950920 | 0.956790 | 163 | 8
+hydrocele of the testicle | 0.764706 | 0.928571 | 0.838710 | 28 | 2
+hydrocephalus | 0.666667 | 0.857143 | 0.750000 | 14 | 2
+hydronephrosis | 0.535714 | 0.909091 | 0.674157 | 33 | 3
+hyperemesis gravidarum | 0.928571 | 0.957055 | 0.942598 | 163 | 7
+hyperkalemia | 0.942308 | 0.970297 | 0.956098 | 101 | 3
+hypertensive heart disease | 0.944785 | 0.956522 | 0.950617 | 161 | 7
+hypoglycemia | 0.991342 | 0.942387 | 0.966245 | 243 | 14
+hypokalemia | 0.914634 | 0.974026 | 0.943396 | 77 | 2
+hyponatremia | 0.794118 | 0.870968 | 0.830769 | 62 | 8
+hypovolemia | 0.912281 | 0.912281 | 0.912281 | 57 | 5
+idiopathic absence of menstruation | 1.000000 | 0.948276 | 0.973451 | 58 | 3
+idiopathic excessive menstruation | 0.876543 | 0.855422 | 0.865854 | 166 | 24
+idiopathic irregular menstrual cycle | 0.905109 | 0.760736 | 0.826667 | 163 | 39
+idiopathic painful menstruation | 0.867470 | 0.894410 | 0.880734 | 161 | 17
+ileus | 0.750000 | 0.827586 | 0.786885 | 58 | 10
+impetigo | 0.920792 | 0.885714 | 0.902913 | 105 | 12
+impulse control disorder | 0.287671 | 0.636364 | 0.396226 | 33 | 12
+indigestion | 0.770492 | 0.810345 | 0.789916 | 58 | 11
+induced abortion | 0.586957 | 0.870968 | 0.701299 | 31 | 4
+infectious gastroenteritis | 0.754386 | 0.707819 | 0.730361 | 243 | 71
+ingrown toe nail | 0.967391 | 0.946809 | 0.956989 | 94 | 5
+inguinal hernia | 0.914286 | 0.853333 | 0.882759 | 75 | 11
+injury of the ankle | 0.764706 | 1.000000 | 0.866667 | 26 | 0
+injury to the arm | 0.985782 | 0.859504 | 0.918322 | 242 | 34
+injury to the face | 0.964286 | 0.964286 | 0.964286 | 56 | 2
+injury to the hand | 0.631579 | 0.857143 | 0.727273 | 14 | 2
+injury to the leg | 0.991266 | 0.941909 | 0.965957 | 241 | 14
+injury to the shoulder | 0.893939 | 0.936508 | 0.914729 | 63 | 4
+injury to the trunk | 0.949367 | 0.931677 | 0.940439 | 161 | 11
+insect bite | 0.882353 | 0.873786 | 0.878049 | 103 | 13
+interstitial lung disease | 0.601942 | 0.925373 | 0.729412 | 67 | 5
+intestinal disease | 0.622222 | 0.756757 | 0.682927 | 37 | 9
+intestinal malabsorption | 0.928571 | 1.000000 | 0.962963 | 13 | 0
+intestinal obstruction | 0.859649 | 0.844828 | 0.852174 | 58 | 9
+intracerebral hemorrhage | 0.935484 | 0.935484 | 0.935484 | 93 | 6
+intracranial hemorrhage | 0.717949 | 0.933333 | 0.811594 | 30 | 2
+iridocyclitis | 0.772727 | 0.850000 | 0.809524 | 60 | 9
+iron deficiency anemia | 0.981481 | 1.000000 | 0.990654 | 106 | 0
+irritable bowel syndrome | 0.873239 | 0.953846 | 0.911765 | 65 | 3
+ischemia of the bowel | 0.404762 | 0.894737 | 0.557377 | 19 | 2
+ischemic heart disease | 0.993151 | 0.911950 | 0.950820 | 159 | 14
+itching of unknown cause | 0.968254 | 0.983871 | 0.976000 | 62 | 1
+jaw disorder | 0.842105 | 0.941176 | 0.888889 | 34 | 2
+joint effusion | 0.950820 | 1.000000 | 0.974790 | 58 | 0
+kidney failure | 0.885714 | 0.968750 | 0.925373 | 32 | 1
+kidney stone | 0.700000 | 0.575949 | 0.631944 | 158 | 67
+knee ligament or meniscus tear | 0.923077 | 0.923077 | 0.923077 | 13 | 1
+labyrinthitis | 0.989474 | 0.930693 | 0.959184 | 101 | 7
+laryngitis | 0.933333 | 0.942308 | 0.937799 | 104 | 6
+lateral epicondylitis (tennis elbow) | 0.586207 | 0.971429 | 0.731183 | 35 | 1
+lipoma | 0.970588 | 0.961165 | 0.965854 | 103 | 4
+liver disease | 0.983471 | 0.983471 | 0.983471 | 242 | 4
+lumbago | 0.636364 | 1.000000 | 0.777778 | 14 | 0
+lyme disease | 1.000000 | 1.000000 | 1.000000 | 17 | 0
+lymphadenitis | 0.890625 | 0.982759 | 0.934426 | 58 | 1
+lymphedema | 0.907692 | 0.936508 | 0.921875 | 63 | 4
+macular degeneration | 1.000000 | 0.650307 | 0.788104 | 163 | 57
+malignant hypertension | 0.555556 | 0.882353 | 0.681818 | 17 | 2
+marijuana abuse | 0.973510 | 0.607438 | 0.748092 | 242 | 95
+melanoma | 0.632653 | 1.000000 | 0.775000 | 31 | 0
+meniere disease | 0.681818 | 0.937500 | 0.789474 | 32 | 2
+meningitis | 0.659091 | 0.906250 | 0.763158 | 32 | 3
+migraine | 0.928571 | 0.951220 | 0.939759 | 41 | 2
+missed abortion | 0.600000 | 0.865385 | 0.708661 | 52 | 7
+mitral valve disease | 0.885246 | 0.885246 | 0.885246 | 61 | 7
+molluscum contagiosum | 0.580645 | 0.857143 | 0.692308 | 63 | 9
+mononeuritis | 0.870370 | 0.886792 | 0.878505 | 106 | 12
+mononucleosis | 0.764706 | 0.812500 | 0.787879 | 32 | 6
+mucositis | 0.900000 | 0.870968 | 0.885246 | 31 | 4
+multiple sclerosis | 0.955414 | 0.909091 | 0.931677 | 165 | 15
+muscle spasm | 0.755725 | 0.951923 | 0.842553 | 104 | 5
+myasthenia gravis | 1.000000 | 0.900000 | 0.947368 | 10 | 1
+myopia | 0.779661 | 0.793103 | 0.786325 | 58 | 12
+narcolepsy | 1.000000 | 0.812500 | 0.896552 | 16 | 3
+nasal polyp | 0.800000 | 0.969697 | 0.876712 | 33 | 1
+nerve impingement near the shoulder | 0.885714 | 0.968750 | 0.925373 | 32 | 1
+neuralgia | 0.500000 | 0.745283 | 0.598485 | 106 | 27
+neurosis | 0.899329 | 0.837500 | 0.867314 | 160 | 26
+noninfectious gastroenteritis | 0.775610 | 0.659751 | 0.713004 | 241 | 82
+nose disorder | 0.919283 | 0.840164 | 0.877944 | 244 | 39
+obsessive compulsive disorder (ocd) | 0.852459 | 0.912281 | 0.881356 | 57 | 5
+obstructive sleep apnea (osa) | 1.000000 | 0.983264 | 0.991561 | 239 | 4
+onychomycosis | 0.757143 | 0.854839 | 0.803030 | 62 | 9
+oppositional disorder | 0.935897 | 0.935897 | 0.935897 | 78 | 5
+oral mucosal lesion | 0.895238 | 0.959184 | 0.926108 | 98 | 4
+oral thrush (yeast infection) | 1.000000 | 0.915094 | 0.955665 | 106 | 9
+orbital cellulitis | 0.666667 | 0.875000 | 0.756757 | 16 | 2
+orthostatic hypotension | 0.757576 | 0.862069 | 0.806452 | 29 | 4
+osteoarthritis | 0.960265 | 0.911950 | 0.935484 | 159 | 14
+osteochondroma | 0.695652 | 1.000000 | 0.820513 | 16 | 0
+osteomyelitis | 0.833333 | 1.000000 | 0.909091 | 15 | 0
+osteoporosis | 0.963636 | 0.981481 | 0.972477 | 54 | 1
+otitis externa (swimmer's ear) | 0.946309 | 0.870370 | 0.906752 | 162 | 21
+otitis media | 0.901515 | 0.739130 | 0.812287 | 161 | 42
+ovarian cyst | 0.694444 | 0.847458 | 0.763359 | 59 | 9
+overflow incontinence | 0.500000 | 0.812500 | 0.619048 | 16 | 3
+pain after an operation | 0.927632 | 0.875776 | 0.900958 | 161 | 20
+pain disorder affecting the neck | 0.909091 | 0.943396 | 0.925926 | 53 | 3
+pancreatic cancer | 0.592593 | 0.941176 | 0.727273 | 17 | 1
+panic attack | 1.000000 | 0.769231 | 0.869565 | 13 | 3
+panic disorder | 0.888889 | 0.938272 | 0.912913 | 162 | 10
+parkinson disease | 0.873239 | 0.984127 | 0.925373 | 63 | 1
+paronychia | 0.946429 | 0.963636 | 0.954955 | 55 | 2
+paroxysmal supraventricular tachycardia | 0.725806 | 0.865385 | 0.789474 | 52 | 7
+paroxysmal ventricular tachycardia | 0.876404 | 0.757282 | 0.812500 | 103 | 25
+pelvic inflammatory disease | 0.910959 | 0.826087 | 0.866450 | 161 | 28
+pelvic organ prolapse | 0.870370 | 0.810345 | 0.839286 | 58 | 11
+peripheral arterial disease | 0.952381 | 1.000000 | 0.975610 | 20 | 0
+peripheral nerve disorder | 0.933884 | 0.930041 | 0.931959 | 243 | 17
+peritonitis | 0.708333 | 0.944444 | 0.809524 | 36 | 2
+peritonsillar abscess | 0.777778 | 0.823529 | 0.800000 | 17 | 3
+persistent vomiting of unknown cause | 0.433333 | 0.764706 | 0.553191 | 17 | 4
+personality disorder | 0.554795 | 0.496933 | 0.524272 | 163 | 82
+pilonidal cyst | 0.969697 | 0.941176 | 0.955224 | 34 | 2
+plantar fasciitis | 0.850000 | 1.000000 | 0.918919 | 17 | 0
+pleural effusion | 0.897959 | 0.916667 | 0.907216 | 96 | 8
+pneumonia | 0.939560 | 0.706612 | 0.806604 | 242 | 71
+pneumothorax | 0.848485 | 0.903226 | 0.875000 | 31 | 3
+poisoning due to gas | 0.705882 | 0.857143 | 0.774194 | 14 | 2
+polycystic kidney disease | 0.676471 | 0.958333 | 0.793103 | 24 | 1
+polycystic ovarian syndrome (pcos) | 0.882353 | 1.000000 | 0.937500 | 30 | 0
+post-traumatic stress disorder (ptsd) | 0.369748 | 0.448980 | 0.405530 | 98 | 54
+postpartum depression | 0.797297 | 0.967213 | 0.874074 | 61 | 2
+preeclampsia | 0.886364 | 0.951220 | 0.917647 | 41 | 2
+premature atrial contractions (pacs) | 0.560000 | 0.875000 | 0.682927 | 16 | 2
+premature ventricular contractions (pvcs) | 0.923077 | 0.750000 | 0.827586 | 32 | 8
+presbyopia | 0.520000 | 0.928571 | 0.666667 | 14 | 1
+primary insomnia | 0.750000 | 1.000000 | 0.857143 | 15 | 0
+problem during pregnancy | 0.882353 | 0.914634 | 0.898204 | 164 | 14
+prostate cancer | 0.769231 | 0.952381 | 0.851064 | 21 | 1
+prostatitis | 0.795276 | 0.990196 | 0.882096 | 102 | 1
+psoriasis | 0.803922 | 0.745455 | 0.773585 | 165 | 42
+psychosexual disorder | 0.941176 | 0.941176 | 0.941176 | 17 | 1
+psychotic disorder | 0.716981 | 0.475000 | 0.571429 | 160 | 84
+pterygium | 0.304348 | 0.933333 | 0.459016 | 15 | 1
+pulmonary congestion | 0.808824 | 0.901639 | 0.852713 | 61 | 6
+pulmonary embolism | 1.000000 | 0.911392 | 0.953642 | 158 | 14
+pulmonary eosinophilia | 0.666667 | 0.823529 | 0.736842 | 17 | 3
+pulmonary fibrosis | 0.322581 | 0.769231 | 0.454545 | 13 | 3
+pulmonary hypertension | 0.931034 | 0.947368 | 0.939130 | 57 | 3
+pyelonephritis | 0.815126 | 0.602484 | 0.692857 | 161 | 64
+pyogenic skin infection | 0.980392 | 0.898204 | 0.937500 | 167 | 17
+rectal disorder | 0.925926 | 0.925926 | 0.925926 | 162 | 12
+restless leg syndrome | 0.843750 | 0.870968 | 0.857143 | 31 | 4
+retinal detachment | 0.282051 | 0.709677 | 0.403670 | 31 | 9
+rheumatoid arthritis | 0.961905 | 0.971154 | 0.966507 | 104 | 3
+rosacea | 0.702290 | 0.884615 | 0.782979 | 104 | 12
+sarcoidosis | 1.000000 | 0.906250 | 0.950820 | 32 | 3
+scabies | 0.888889 | 0.941176 | 0.914286 | 17 | 1
+scar | 0.250000 | 0.777778 | 0.378378 | 18 | 4
+schizophrenia | 0.747664 | 0.493827 | 0.594796 | 162 | 82
+sciatica | 0.901961 | 0.884615 | 0.893204 | 104 | 12
+scleroderma | 0.457143 | 0.941176 | 0.615385 | 34 | 2
+scoliosis | 0.500000 | 0.941176 | 0.653061 | 17 | 1
+seasonal allergies (hay fever) | 0.944785 | 0.944785 | 0.944785 | 163 | 9
+sebaceous cyst | 0.963190 | 0.957317 | 0.960245 | 164 | 7
+seborrheic dermatitis | 0.875000 | 0.831250 | 0.852564 | 160 | 27
+seborrheic keratosis | 0.448819 | 0.365385 | 0.402827 | 156 | 99
+sensorineural hearing loss | 0.989011 | 0.849057 | 0.913706 | 106 | 16
+sepsis | 0.951220 | 0.945455 | 0.948328 | 165 | 9
+shingles (herpes zoster) | 0.960000 | 0.979592 | 0.969697 | 49 | 1
+sialoadenitis | 0.925373 | 0.968750 | 0.946565 | 64 | 2
+sick sinus syndrome | 0.464286 | 0.541667 | 0.500000 | 24 | 11
+sickle cell anemia | 0.961538 | 0.925926 | 0.943396 | 27 | 2
+sickle cell crisis | 0.899371 | 0.882716 | 0.890966 | 162 | 19
+sinus bradycardia | 0.990291 | 0.625767 | 0.766917 | 163 | 61
+skin cancer | 0.532710 | 0.548077 | 0.540284 | 104 | 47
+skin disorder | 0.327160 | 0.509615 | 0.398496 | 104 | 51
+skin pigmentation disorder | 0.465517 | 0.335404 | 0.389892 | 161 | 107
+skin polyp | 0.510638 | 0.149068 | 0.230769 | 161 | 137
+smoking or tobacco addiction | 1.000000 | 0.987342 | 0.993631 | 158 | 2
+social phobia | 0.505376 | 0.758065 | 0.606452 | 62 | 15
+soft tissue sarcoma | 0.437500 | 0.777778 | 0.560000 | 18 | 4
+spinal stenosis | 0.879518 | 0.605809 | 0.717445 | 241 | 95
+spondylitis | 0.723684 | 0.948276 | 0.820896 | 58 | 3
+spondylolisthesis | 0.704545 | 0.902913 | 0.791489 | 103 | 10
+spondylosis | 0.957576 | 0.650206 | 0.774510 | 243 | 85
+spontaneous abortion | 0.927461 | 0.736626 | 0.821101 | 243 | 64
+sprain or strain | 0.907173 | 0.884774 | 0.895833 | 243 | 28
+stomach cancer | 0.461538 | 0.923077 | 0.615385 | 13 | 1
+strep throat | 0.977477 | 0.896694 | 0.935345 | 242 | 25
+stress incontinence | 0.680000 | 0.944444 | 0.790698 | 18 | 1
+stroke | 0.932584 | 0.864583 | 0.897297 | 96 | 13
+stye | 0.929412 | 0.951807 | 0.940476 | 166 | 8
+subconjunctival hemorrhage | 0.619048 | 0.896552 | 0.732394 | 29 | 3
+substance-related mental disorder | 0.388889 | 0.777778 | 0.518519 | 18 | 4
+teething syndrome | 0.903226 | 0.965517 | 0.933333 | 58 | 2
+temporary or benign blood in urine | 0.867188 | 0.689441 | 0.768166 | 161 | 50
+temporomandibular joint disorder | 0.861111 | 0.911765 | 0.885714 | 34 | 3
+tendinitis | 0.849558 | 0.897196 | 0.872727 | 107 | 11
+tension headache | 0.848485 | 0.875000 | 0.861538 | 32 | 4
+thoracic aortic aneurysm | 0.357143 | 0.882353 | 0.508475 | 17 | 2
+threatened pregnancy | 0.772973 | 0.871951 | 0.819484 | 164 | 21
+thrombocytopenia | 1.000000 | 1.000000 | 1.000000 | 14 | 0
+thrombophlebitis | 0.948276 | 0.948276 | 0.948276 | 58 | 3
+thyroid nodule | 1.000000 | 1.000000 | 1.000000 | 16 | 0
+tietze syndrome | 0.717391 | 0.970588 | 0.825000 | 34 | 1
+tinnitus of unknown cause | 0.666667 | 0.812500 | 0.732394 | 32 | 6
+tonsillar hypertrophy | 0.868421 | 0.970588 | 0.916667 | 34 | 1
+tonsillitis | 0.949153 | 0.982456 | 0.965517 | 57 | 1
+tooth abscess | 0.750000 | 0.933962 | 0.831933 | 106 | 7
+tooth disorder | 0.703390 | 0.813725 | 0.754545 | 102 | 19
+torticollis | 0.967742 | 0.937500 | 0.952381 | 32 | 2
+tracheitis | 0.500000 | 1.000000 | 0.666667 | 14 | 0
+transient ischemic attack | 0.939394 | 0.885714 | 0.911765 | 105 | 12
+trichomonas infection | 0.731707 | 0.937500 | 0.821918 | 32 | 2
+trigeminal neuralgia | 0.941176 | 1.000000 | 0.969697 | 16 | 0
+ulcerative colitis | 0.758065 | 0.870370 | 0.810345 | 54 | 7
+urethral disorder | 0.736842 | 0.933333 | 0.823529 | 30 | 2
+urethral stricture | 0.777778 | 0.903226 | 0.835821 | 31 | 3
+urethritis | 0.823529 | 0.933333 | 0.875000 | 60 | 4
+urge incontinence | 0.835821 | 0.949153 | 0.888889 | 59 | 3
+urinary tract infection | 0.728261 | 0.822086 | 0.772334 | 163 | 29
+urinary tract obstruction | 0.787611 | 0.839623 | 0.812785 | 106 | 17
+uterine atony | 0.837209 | 0.923077 | 0.878049 | 39 | 3
+uterine fibroids | 0.697368 | 0.913793 | 0.791045 | 58 | 5
+vaginal cyst | 0.905263 | 0.707819 | 0.794457 | 243 | 71
+vaginal yeast infection | 0.850467 | 0.919192 | 0.883495 | 99 | 8
+vaginitis | 1.000000 | 0.835366 | 0.910299 | 164 | 27
+varicocele of the testicles | 1.000000 | 0.971698 | 0.985646 | 106 | 3
+varicose veins | 0.857143 | 0.900000 | 0.878049 | 20 | 2
+vasculitis | 1.000000 | 0.909091 | 0.952381 | 33 | 3
+venous insufficiency | 0.825000 | 0.970588 | 0.891892 | 34 | 1
+viral exanthem | 0.814159 | 0.938776 | 0.872038 | 98 | 6
+viral warts | 0.711864 | 0.724138 | 0.717949 | 58 | 16
+vitreous degeneration | 0.304348 | 0.411765 | 0.350000 | 34 | 20
+vulvodynia | 0.919149 | 0.885246 | 0.901879 | 244 | 28
+white blood cell disease | 0.783784 | 0.920635 | 0.846715 | 63 | 5
+yeast infection | 0.944444 | 0.879310 | 0.910714 | 58 | 7
+
+CONFUSION MATRIX
+Full 413×413 matrix is in evaluation_results_current.json under confusion_analysis; rows are actual labels, columns are predicted labels, in the listed LabelEncoder order.
+
+BASELINE REPRODUCTION
+Training metadata expected accuracy 84.22%; reproduced: 84.2238%.
+Training metadata expected macro F1 82.64%; reproduced: 82.6401%.
+
+RELIABILITY NOTES
+The saved training script fits only the training portion of this stratified split. Reconstructed train/test indices are disjoint and the metadata counts/random state match.
+The model artifact does not store fit-index provenance, so artifact-to-split training exposure cannot be independently proven beyond matching the training script and metadata.
+Runtime scikit-learn version: 1.9.1; check the artifact's original environment if a version mismatch warning is reported.

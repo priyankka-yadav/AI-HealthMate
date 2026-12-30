@@ -1,392 +1,420 @@
-/**
- * Clinical AI - Disease Prediction System
- * Frontend Application Logic (v1.1)
- */
+/** Standalone two-mode disease prediction interface. */
 
 document.addEventListener("DOMContentLoaded", () => {
-    // State
     const state = {
-        allSymptoms: [],
-        categories: {},
+        mode: "common",
+        symptoms: [],
         selectedSymptoms: new Set(),
-        currentCategory: "all",
         searchQuery: "",
-        presets: []
+        symptomRequestId: 0,
+        predictionRequestId: 0,
     };
 
-    // DOM Elements
-    const symptomPillsContainer = document.getElementById("symptom-pills");
+    const symptomPills = document.getElementById("symptom-pills");
     const symptomLoading = document.getElementById("symptom-loading");
-    const categoryTabsContainer = document.getElementById("category-tabs");
-    const symptomSearchInput = document.getElementById("symptom-search");
-    const btnClearSearch = document.getElementById("btn-clear-search");
-    const selectedTagsContainer = document.getElementById("selected-tags");
+    const categoryTabs = document.getElementById("category-tabs");
+    const searchInput = document.getElementById("symptom-search");
+    const clearSearch = document.getElementById("btn-clear-search");
+    const selectedTags = document.getElementById("selected-tags");
     const symptomCounter = document.getElementById("symptom-counter");
     const trayCount = document.getElementById("tray-count");
-    const btnClearAll = document.getElementById("btn-clear-all");
-    const btnPredict = document.getElementById("btn-predict");
-    const presetSelect = document.getElementById("preset-select");
-    const btnLoadPreset = document.getElementById("btn-load-preset");
+    const clearAll = document.getElementById("btn-clear-all");
+    const predictButton = document.getElementById("btn-predict");
+    const predictButtonMarkup = predictButton.innerHTML;
+    const validationMessage = document.getElementById("predict-validation");
+    const modeDescription = document.getElementById("mode-description");
+    const emptyStateMessage = document.getElementById("empty-state-message");
+    const resultMethodNote = document.getElementById("result-method-note");
 
     const emptyState = document.getElementById("empty-state");
     const resultsContent = document.getElementById("results-content");
+    const resultsHeading = document.getElementById("results-heading");
+    const predictionMessage = document.getElementById("prediction-message");
     const predictionsList = document.getElementById("predictions-list");
-    const resAnalyzedCount = document.getElementById("res-analyzed-count");
+    const analyzedCount = document.getElementById("res-analyzed-count");
     const statusBadge = document.getElementById("status-badge");
 
     const metricsModal = document.getElementById("metrics-modal");
-    const btnViewMetrics = document.getElementById("btn-view-metrics");
-    const btnCloseModal = document.getElementById("btn-close-modal");
-    const modalMetricsBody = document.getElementById("modal-metrics-body");
+    const viewMetrics = document.getElementById("btn-view-metrics");
+    const closeMetrics = document.getElementById("btn-close-modal");
+    const metricsBody = document.getElementById("modal-metrics-body");
 
-    // Initialize
-    init();
+    const modeCopy = {
+        common: {
+            description: "Select common symptoms. This mode uses reviewed symptom-pattern rules, not the machine-learning model.",
+            empty: "Select common symptoms from the left panel, then click Analyze Symptoms.",
+            loading: "Loading common symptoms...",
+            placeholder: "Search common symptoms...",
+            heading: "Possible common condition patterns",
+        },
+        detailed: {
+            description: "Select at least 5 symptoms from the full model vocabulary. This mode uses the saved One-vs-Rest Logistic Regression model.",
+            empty: "Select at least 5 symptoms from the full model vocabulary, then click Analyze Symptoms.",
+            loading: "Loading all detailed model symptoms...",
+            placeholder: "Search all detailed model symptoms...",
+            heading: "Top 3 possible diseases from the detailed model",
+        },
+    };
 
-    async function init() {
-        console.log("[*] Initializing Clinical AI UI...");
-        await Promise.all([loadSymptoms(), loadPresets()]);
+    initialize();
+
+    function initialize() {
         setupEventListeners();
-        console.log("[+] UI initialized successfully.");
+        setMode("common");
     }
 
-    async function loadSymptoms() {
+    function setupEventListeners() {
+        document.querySelectorAll(".mode-option").forEach((button) => {
+            button.addEventListener("click", () => setMode(button.dataset.mode));
+        });
+
+        searchInput.addEventListener("input", (event) => {
+            state.searchQuery = event.target.value;
+            clearSearch.style.display = state.searchQuery ? "block" : "none";
+            renderSymptoms();
+        });
+
+        clearSearch.addEventListener("click", () => {
+            searchInput.value = "";
+            state.searchQuery = "";
+            clearSearch.style.display = "none";
+            renderSymptoms();
+        });
+
+        clearAll.addEventListener("click", () => {
+            state.selectedSymptoms.clear();
+            resetResults();
+            updateSelectedUI();
+        });
+
+        predictButton.addEventListener("click", submitPrediction);
+
+        viewMetrics.addEventListener("click", openMetricsModal);
+        closeMetrics.addEventListener("click", () => {
+            metricsModal.style.display = "none";
+        });
+        metricsModal.addEventListener("click", (event) => {
+            if (event.target === metricsModal) metricsModal.style.display = "none";
+        });
+    }
+
+    function setMode(mode) {
+        if (!Object.prototype.hasOwnProperty.call(modeCopy, mode)) return;
+
+        state.mode = mode;
+        state.selectedSymptoms.clear();
+        state.searchQuery = "";
+        searchInput.value = "";
+        clearSearch.style.display = "none";
+        document.querySelectorAll(".mode-option").forEach((button) => {
+            const active = button.dataset.mode === mode;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+        });
+        modeDescription.textContent = modeCopy[mode].description;
+        emptyStateMessage.textContent = modeCopy[mode].empty;
+        resultMethodNote.textContent = mode === "common"
+            ? "Common mode requires reviewed combinations of symptoms and does not run the detailed ML model."
+            : "Detailed mode requires 5 recognized symptoms and returns the saved model’s three highest-ranked classes.";
+        searchInput.placeholder = modeCopy[mode].placeholder;
+        symptomLoading.textContent = modeCopy[mode].loading;
+        resultsHeading.textContent = modeCopy[mode].heading;
+        statusBadge.textContent = mode === "common" ? "Common Mode" : "Detailed Mode";
+        statusBadge.className = "badge";
+        resetResults();
+        updateSelectedUI();
+
+        loadSymptoms(mode);
+    }
+
+    async function loadSymptoms(mode) {
+        const requestId = ++state.symptomRequestId;
+        state.symptoms = [];
+        symptomLoading.style.display = "block";
+        symptomPills.innerHTML = "";
+        renderCategoryTabs();
+
         try {
-            const res = await fetch("/api/symptoms");
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            state.allSymptoms = data.symptoms || [];
-            state.categories = data.categories || {};
-            
-            if (symptomLoading) symptomLoading.style.display = "none";
+            const response = await fetch(`/api/symptoms?mode=${encodeURIComponent(mode)}`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const payload = await response.json();
+            if (requestId !== state.symptomRequestId || state.mode !== mode) return;
+
+            if (payload.mode !== mode || !Array.isArray(payload.symptoms)) {
+                throw new Error("The service returned a symptom list for the wrong mode.");
+            }
+
+            state.symptoms = payload.symptoms;
+            symptomLoading.style.display = "none";
             renderCategoryTabs();
-            renderSymptomPills();
-        } catch (err) {
-            console.error("Error loading symptoms:", err);
-            if (symptomLoading) symptomLoading.textContent = "Error loading symptoms. Please ensure backend is running.";
-        }
-    }
-
-    async function loadPresets() {
-        try {
-            const res = await fetch("/api/presets");
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            state.presets = data.presets || [];
-            
-            presetSelect.innerHTML = '<option value="">-- Choose a Preset Clinical Case (10 Presets) --</option>';
-            state.presets.forEach(p => {
-                const opt = document.createElement("option");
-                opt.value = p.id;
-                opt.textContent = `${p.name} (${p.symptoms.length} symptoms)`;
-                presetSelect.appendChild(opt);
-            });
-        } catch (err) {
-            console.error("Error loading presets:", err);
+            renderSymptoms();
+        } catch (error) {
+            if (requestId !== state.symptomRequestId) return;
+            symptomLoading.textContent = `Could not load ${mode} symptoms. ${error.message}`;
         }
     }
 
     function renderCategoryTabs() {
-        categoryTabsContainer.innerHTML = '<button class="cat-tab active" data-category="all">All (377)</button>';
-        
-        for (const [catName, symList] of Object.entries(state.categories)) {
-            const btn = document.createElement("button");
-            btn.className = "cat-tab";
-            btn.dataset.category = catName;
-            btn.textContent = `${catName} (${symList.length})`;
-            categoryTabsContainer.appendChild(btn);
-        }
+        categoryTabs.innerHTML = `<button class="cat-tab active" data-category="all">All (${state.symptoms.length})</button>`;
     }
 
-    function renderSymptomPills() {
-        symptomPillsContainer.innerHTML = "";
-        
-        let filtered = state.allSymptoms;
+    function renderSymptoms() {
+        const query = state.searchQuery.trim().toLocaleLowerCase();
+        const filtered = state.symptoms.filter((symptom) =>
+            !query || symptom.toLocaleLowerCase().includes(query)
+        );
 
-        // Filter by category
-        if (state.currentCategory !== "all") {
-            const catSymptoms = new Set(state.categories[state.currentCategory] || []);
-            filtered = filtered.filter(s => catSymptoms.has(s));
-        }
-
-        // Filter by search query
-        if (state.searchQuery.trim()) {
-            const q = state.searchQuery.toLowerCase().trim();
-            filtered = filtered.filter(s => s.toLowerCase().includes(q));
-        }
-
-        if (filtered.length === 0) {
-            symptomPillsContainer.innerHTML = '<p class="empty-hint">No matching symptoms found.</p>';
+        symptomPills.innerHTML = "";
+        if (!filtered.length) {
+            symptomPills.innerHTML = '<p class="empty-hint">No matching symptoms found.</p>';
             return;
         }
 
         const fragment = document.createDocumentFragment();
-        filtered.forEach(symptom => {
-            const pill = document.createElement("div");
-            const isSelected = state.selectedSymptoms.has(symptom);
-            pill.className = `symptom-pill ${isSelected ? "selected" : ""}`;
+        filtered.forEach((symptom) => {
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = `symptom-pill${state.selectedSymptoms.has(symptom) ? " selected" : ""}`;
             pill.textContent = symptom;
+            pill.setAttribute("aria-pressed", String(state.selectedSymptoms.has(symptom)));
             pill.addEventListener("click", () => toggleSymptom(symptom));
             fragment.appendChild(pill);
         });
-
-        symptomPillsContainer.appendChild(fragment);
+        symptomPills.appendChild(fragment);
     }
 
     function toggleSymptom(symptom) {
-        if (state.selectedSymptoms.has(symptom)) {
-            state.selectedSymptoms.delete(symptom);
-        } else {
-            state.selectedSymptoms.add(symptom);
-        }
+        if (state.selectedSymptoms.has(symptom)) state.selectedSymptoms.delete(symptom);
+        else state.selectedSymptoms.add(symptom);
+        resetResults();
         updateSelectedUI();
     }
 
     function updateSelectedUI() {
         const count = state.selectedSymptoms.size;
+        const minimum = state.mode === "detailed" ? 5 : 1;
         symptomCounter.textContent = `${count} Selected`;
-        trayCount.textContent = count;
-        btnPredict.disabled = count === 0;
+        trayCount.textContent = String(count);
+        predictButton.disabled = count < minimum;
 
-        // Render selected tags in tray
-        if (count === 0) {
-            selectedTagsContainer.innerHTML = '<p class="empty-hint">No symptoms selected yet. Click symptoms above or load a test case.</p>';
+        if (state.mode === "detailed" && count < 5) {
+            validationMessage.textContent = `Select ${5 - count} more distinct symptom${5 - count === 1 ? "" : "s"} to enable detailed prediction.`;
         } else {
-            selectedTagsContainer.innerHTML = "";
-            state.selectedSymptoms.forEach(s => {
+            validationMessage.textContent = "";
+        }
+
+        if (!count) {
+            selectedTags.innerHTML = '<p class="empty-hint">No symptoms selected yet. Click symptoms above to add them.</p>';
+        } else {
+            selectedTags.innerHTML = "";
+            state.selectedSymptoms.forEach((symptom) => {
                 const tag = document.createElement("span");
                 tag.className = "active-tag";
-                tag.innerHTML = `
-                    <span>${s}</span>
-                    <button class="active-tag-remove" title="Remove">&times;</button>
-                `;
-                tag.querySelector(".active-tag-remove").addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    toggleSymptom(s);
-                });
-                selectedTagsContainer.appendChild(tag);
+                const label = document.createElement("span");
+                label.textContent = symptom;
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "active-tag-remove";
+                remove.title = "Remove symptom";
+                remove.setAttribute("aria-label", `Remove ${symptom}`);
+                remove.textContent = "×";
+                remove.addEventListener("click", () => toggleSymptom(symptom));
+                tag.append(label, remove);
+                selectedTags.appendChild(tag);
             });
         }
-
-        // Re-render pills to reflect active states
-        renderSymptomPills();
+        renderSymptoms();
     }
 
-    function applyPreset(presetId) {
-        if (!presetId) return;
-        const preset = state.presets.find(p => p.id === presetId);
-        if (!preset) return;
-
-        state.selectedSymptoms = new Set(preset.symptoms);
-        updateSelectedUI();
-        triggerPrediction();
+    function resetResults() {
+        state.predictionRequestId += 1;
+        emptyState.style.display = "flex";
+        resultsContent.style.display = "none";
+        predictionMessage.hidden = true;
+        predictionMessage.textContent = "";
+        predictionsList.innerHTML = "";
+        predictButton.innerHTML = predictButtonMarkup;
+        statusBadge.textContent = state.mode === "common" ? "Common Mode" : "Detailed Mode";
+        statusBadge.className = "badge";
     }
 
-    function setupEventListeners() {
-        // Search Input
-        symptomSearchInput.addEventListener("input", (e) => {
-            state.searchQuery = e.target.value;
-            btnClearSearch.style.display = state.searchQuery ? "block" : "none";
-            renderSymptomPills();
-        });
-
-        btnClearSearch.addEventListener("click", () => {
-            symptomSearchInput.value = "";
-            state.searchQuery = "";
-            btnClearSearch.style.display = "none";
-            renderSymptomPills();
-        });
-
-        // Category Tab Switch
-        categoryTabsContainer.addEventListener("click", (e) => {
-            const tab = e.target.closest(".cat-tab");
-            if (!tab) return;
-            
-            document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
-            tab.classList.add("active");
-            state.currentCategory = tab.dataset.category;
-            renderSymptomPills();
-        });
-
-        // Clear All
-        btnClearAll.addEventListener("click", () => {
-            state.selectedSymptoms.clear();
-            presetSelect.value = "";
-            btnLoadPreset.disabled = true;
-            updateSelectedUI();
-            
-            // Reset right panel
-            emptyState.style.display = "flex";
-            resultsContent.style.display = "none";
-            statusBadge.textContent = "Awaiting Symptoms";
-            statusBadge.className = "badge";
-        });
-
-        // Preset Selector - auto load on change or button click
-        presetSelect.addEventListener("change", () => {
-            const val = presetSelect.value;
-            btnLoadPreset.disabled = !val;
-            if (val) {
-                applyPreset(val);
-            }
-        });
-
-        btnLoadPreset.addEventListener("click", () => {
-            applyPreset(presetSelect.value);
-        });
-
-        // Predict Button
-        btnPredict.addEventListener("click", () => {
-            triggerPrediction();
-        });
-
-        // Metrics Modal Listeners
-        btnViewMetrics.addEventListener("click", openMetricsModal);
-        btnCloseModal.addEventListener("click", () => metricsModal.style.display = "none");
-        metricsModal.addEventListener("click", (e) => {
-            if (e.target === metricsModal) metricsModal.style.display = "none";
-        });
-    }
-
-    async function triggerPrediction() {
-        if (state.selectedSymptoms.size === 0) {
-            alert("Please select at least 1 symptom first.");
+    async function submitPrediction() {
+        const symptoms = Array.from(state.selectedSymptoms);
+        const requestMode = state.mode;
+        const requestId = ++state.predictionRequestId;
+        if (state.mode === "detailed" && symptoms.length < 5) {
+            validationMessage.textContent = "Select at least 5 different symptoms before submitting.";
             return;
         }
+        if (!symptoms.length) return;
 
-        const symptomArray = Array.from(state.selectedSymptoms);
-        console.log("[*] Sending prediction request for symptoms:", symptomArray);
-
-        btnPredict.disabled = true;
-        btnPredict.innerHTML = `
-            <svg class="spin-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
-                <path d="M12 2a10 10 0 0 1 10 10" />
-            </svg>
-            Analyzing Symptom Patterns...
-        `;
-        statusBadge.textContent = "Analyzing Patterns...";
+        predictButton.disabled = true;
+        predictButton.textContent = "Analyzing symptoms...";
+        statusBadge.textContent = "Analyzing";
         statusBadge.className = "badge badge-pulse";
 
         try {
-            const res = await fetch("/api/predict", {
+            const response = await fetch("/api/predict", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    symptoms: symptomArray,
-                    top_k: 3
-                })
+                body: JSON.stringify({ mode: state.mode, symptoms, top_k: 3 }),
             });
-
-            if (!res.ok) {
-                const errText = await res.text();
-                throw new Error(`Server returned error ${res.status}: ${errText}`);
+            const payload = await response.json();
+            if (!response.ok) {
+                throw new Error(payload.detail || `The service returned HTTP ${response.status}.`);
             }
-
-            const data = await res.json();
-            console.log("[+] Prediction results received:", data);
-            renderPredictionResults(data);
-        } catch (err) {
-            console.error("Prediction error:", err);
-            alert(`Prediction failed: ${err.message}`);
+            if (requestId !== state.predictionRequestId || requestMode !== state.mode) return;
+            renderPredictionResults(payload);
+        } catch (error) {
+            if (requestId === state.predictionRequestId && requestMode === state.mode) {
+                showMessage(`Prediction service unavailable: ${error.message}`, false);
+            }
         } finally {
-            btnPredict.disabled = false;
-            btnPredict.innerHTML = `
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
-                </svg>
-                Analyze Symptoms & Predict Disease
-            `;
-            statusBadge.textContent = "Differential Ready";
+            if (requestId === state.predictionRequestId && requestMode === state.mode) {
+                updateSelectedUI();
+                predictButton.innerHTML = predictButtonMarkup;
+                statusBadge.textContent = state.mode === "common" ? "Common Mode" : "Detailed Mode";
+                statusBadge.className = "badge";
+            }
         }
     }
 
-    function renderPredictionResults(data) {
-        if (!data || !data.top_predictions || data.top_predictions.length === 0) {
-            alert("No predictions returned by the model.");
+    function showMessage(message, isResult) {
+        emptyState.style.display = "none";
+        resultsContent.style.display = "block";
+        predictionMessage.hidden = false;
+        predictionMessage.textContent = message;
+        predictionsList.innerHTML = "";
+        if (isResult) resultsHeading.textContent = modeCopy[state.mode].heading;
+    }
+
+    function renderPredictionResults(payload) {
+        const commonMode = state.mode === "common";
+        const predictions = commonMode ? (payload.matches || []) : (payload.top_predictions || []);
+        const recognized = payload.recognized_symptoms || [];
+        analyzedCount.textContent = `${recognized.length || state.selectedSymptoms.size} symptoms evaluated`;
+        resultsHeading.textContent = commonMode
+            ? "Possible common condition patterns"
+            : "Top 3 possible diseases from the detailed model";
+
+        if (payload.status !== "success" || !predictions.length) {
+            showMessage(payload.message || "No matching symptom pattern was found.", true);
+            analyzedCount.textContent = `${recognized.length || state.selectedSymptoms.size} symptoms evaluated`;
             return;
         }
 
         emptyState.style.display = "none";
         resultsContent.style.display = "block";
-        
-        const count = data.recognized_symptoms ? data.recognized_symptoms.length : state.selectedSymptoms.size;
-        resAnalyzedCount.textContent = `${count} symptoms evaluated`;
-
+        predictionMessage.hidden = false;
+        predictionMessage.textContent = payload.message || "Review these results with a qualified doctor.";
         predictionsList.innerHTML = "";
 
-        data.top_predictions.forEach(pred => {
-            const card = document.createElement("div");
-            card.className = `disease-card rank-${pred.rank}`;
-            
-            const pct = parseFloat(pred.confidence_percentage) || ((pred.confidence_score || 0) * 100);
+        predictions.slice(0, 3).forEach((prediction, index) => {
+            const card = document.createElement("article");
+            const rank = prediction.rank || index + 1;
+            card.className = `disease-card rank-${rank}`;
 
-            card.innerHTML = `
-                <div class="card-top">
-                    <div class="card-title-group">
-                        <div class="rank-badge">${pred.rank}</div>
-                        <h4 class="disease-name">${pred.disease}</h4>
-                    </div>
-                    <span class="confidence-badge">${pred.confidence_percentage}</span>
-                </div>
-                <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" style="width: 0%"></div>
-                </div>
-                <div style="font-size:0.8rem; color:#94a3b8; display:flex; justify-content:space-between; margin-top:0.35rem;">
-                    <span>Differential Likelihood</span>
-                    <span>Confidence Score: ${pred.confidence_percentage}</span>
-                </div>
-            `;
+            const top = document.createElement("div");
+            top.className = "card-top";
+            const titleGroup = document.createElement("div");
+            titleGroup.className = "card-title-group";
+            const rankBadge = document.createElement("div");
+            rankBadge.className = "rank-badge";
+            rankBadge.textContent = String(rank);
+            const diseaseName = document.createElement("h4");
+            diseaseName.className = "disease-name";
+            diseaseName.textContent = commonMode ? prediction.condition : prediction.disease;
+            titleGroup.append(rankBadge, diseaseName);
+
+            const score = commonMode
+                ? prediction.pattern_coverage_percent
+                : prediction.model_confidence;
+            const scoreLabel = document.createElement("span");
+            scoreLabel.className = "confidence-badge";
+            scoreLabel.textContent = commonMode
+                ? `${score}% pattern coverage`
+                : `${Number(score || 0).toFixed(2)}% model score`;
+            top.append(titleGroup, scoreLabel);
+            card.appendChild(top);
+
+            if (commonMode) {
+                const summary = document.createElement("p");
+                summary.className = "common-condition-summary";
+                summary.textContent = prediction.summary;
+                card.appendChild(summary);
+            }
+
+            const progressBackground = document.createElement("div");
+            progressBackground.className = "progress-bar-bg";
+            const progress = document.createElement("div");
+            progress.className = "progress-bar-fill";
+            progress.style.width = `${Math.min(100, Math.max(0, Number(score) || 0))}%`;
+            progressBackground.appendChild(progress);
+            card.appendChild(progressBackground);
+
+            const note = document.createElement("p");
+            note.className = "prediction-score-note";
+            note.textContent = commonMode
+                ? `Matched symptom groups: ${(prediction.matched_groups || []).join("; ")}. Pattern coverage is not a probability.`
+                : "Model score; it is not a calibrated medical probability.";
+            card.appendChild(note);
+
+            if (prediction.recommended_specialist) {
+                const specialist = document.createElement("p");
+                specialist.className = "model-specialist";
+                specialist.textContent = `Recommended first contact: ${prediction.recommended_specialist}`;
+                card.appendChild(specialist);
+            }
+
+            if (commonMode && prediction.sources?.length) {
+                const sourceList = document.createElement("p");
+                sourceList.className = "prediction-sources";
+                sourceList.append("References: ");
+                prediction.sources.forEach((source, sourceIndex) => {
+                    if (sourceIndex) sourceList.append(" · ");
+                    const link = document.createElement("a");
+                    link.href = source.url;
+                    link.target = "_blank";
+                    link.rel = "noreferrer";
+                    link.textContent = source.organization;
+                    sourceList.appendChild(link);
+                });
+                card.appendChild(sourceList);
+            }
 
             predictionsList.appendChild(card);
-
-            // Animate progress bar fill
-            setTimeout(() => {
-                const fillEl = card.querySelector(".progress-bar-fill");
-                if (fillEl) {
-                    fillEl.style.width = `${Math.min(pct, 100)}%`;
-                }
-            }, 60);
         });
     }
 
     async function openMetricsModal() {
         metricsModal.style.display = "flex";
         try {
-            const res = await fetch("/api/metrics");
-            const data = await res.json();
-            const evalMeta = data.evaluation || {};
-            const splitMeta = data.split_metadata || {};
+            const response = await fetch("/api/metrics");
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            const evaluation = data.evaluation || {};
+            const metadata = data.split_metadata || {};
+            const metric = (value) => typeof value === "number" && Number.isFinite(value)
+                ? `${(value * 100).toFixed(2)}%`
+                : "Not evaluated";
 
-            modalMetricsBody.innerHTML = `
+            metricsBody.innerHTML = `
                 <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-val">${(evalMeta.accuracy_top1 * 100).toFixed(2)}%</div>
-                        <div class="metric-lbl">Top-1 Accuracy</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-val">${(evalMeta.accuracy_top3 * 100).toFixed(2)}%</div>
-                        <div class="metric-lbl">Top-3 Accuracy</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-val">${(evalMeta.accuracy_top5 * 100).toFixed(2)}%</div>
-                        <div class="metric-lbl">Top-5 Accuracy</div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-val">${(evalMeta.macro_f1 * 100).toFixed(2)}%</div>
-                        <div class="metric-lbl">Macro F1-Score (413 Classes)</div>
-                    </div>
+                    <div class="metric-card"><div class="metric-val">${metric(evaluation.accuracy_top1)}</div><div class="metric-lbl">Top-1 Accuracy</div></div>
+                    <div class="metric-card"><div class="metric-val">${metric(evaluation.macro_f1)}</div><div class="metric-lbl">Macro F1 (${evaluation.num_classes ?? "—"} Classes)</div></div>
+                    <div class="metric-card"><div class="metric-val">${metric(evaluation.accuracy_top3)}</div><div class="metric-lbl">Top-3 Accuracy</div></div>
+                    <div class="metric-card"><div class="metric-val">${metric(evaluation.accuracy_top5)}</div><div class="metric-lbl">Top-5 Accuracy</div></div>
                 </div>
-                <div style="font-size:0.875rem; color:#94a3b8; line-height:1.6; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem;">
-                    <p><strong>Training Samples:</strong> ${splitMeta.train_samples?.toLocaleString() || "147,563"}</p>
-                    <p><strong>Unseen Test Samples:</strong> ${evalMeta.test_samples_count?.toLocaleString() || "36,891"}</p>
-                    <p><strong>Disease Classes:</strong> ${evalMeta.num_classes || 413}</p>
-                    <p><strong>Input Symptom Dimensions:</strong> 377 Binary Features</p>
-                    <p><strong>Classifier:</strong> Random Forest (100 Trees, max_depth=30, class_weight='balanced')</p>
-                </div>
-            `;
-        } catch (err) {
-            modalMetricsBody.innerHTML = '<p style="color:var(--accent-rose)">Failed to load metrics metadata.</p>';
+                <p class="metrics-scope-note">Verified training metadata for Detailed Diseases mode only. Common Diseases uses independent rules and has no accuracy metric.</p>
+                <div class="metrics-details">
+                    <p><strong>Training Samples:</strong> ${metadata.train_samples?.toLocaleString() || "Unavailable"}</p>
+                    <p><strong>Held-out Test Samples:</strong> ${evaluation.test_samples_count?.toLocaleString() || "Unavailable"}</p>
+                    <p><strong>Disease Classes:</strong> ${evaluation.num_classes ?? "Unavailable"}</p>
+                    <p><strong>Input Features:</strong> ${metadata.num_features ?? "Unavailable"} Binary Symptoms</p>
+                    <p><strong>Classifier:</strong> ${metadata.model_type || "One-vs-Rest Logistic Regression"}</p>
+                </div>`;
+        } catch (error) {
+            metricsBody.textContent = `Could not load detailed model metadata: ${error.message}`;
         }
     }
 });

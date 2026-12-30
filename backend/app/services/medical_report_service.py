@@ -1,11 +1,18 @@
 import io
+import os
 import re
+import shutil
 from pathlib import Path
 
 import fitz
 import pytesseract
 from PIL import Image
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+# Tesseract is installed by the deployment image and found through PATH. Hosts
+# with a nonstandard install location can set TESSERACT_CMD explicitly.
+_tesseract_cmd = os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
+if _tesseract_cmd:
+    pytesseract.pytesseract.tesseract_cmd = _tesseract_cmd
 
 
 def extract_text_from_pdf(file_bytes: bytes) -> str:

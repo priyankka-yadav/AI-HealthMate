@@ -1,0 +1,158 @@
+[
+  {
+    "name": "random_forest_bounded",
+    "status": "completed",
+    "parameters": {
+      "n_estimators": 40,
+      "max_depth": 12,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "n_jobs": 2
+    },
+    "fit_seconds": 10.706880499999897,
+    "validation_score_seconds": 2.219771399999445,
+    "serialized_model_bytes": 1203927,
+    "validation_metrics": {
+      "accuracy_top1": 0.3439770139867722,
+      "balanced_accuracy": 0.423550527745253,
+      "top3_accuracy": 0.45191369402580506,
+      "top5_accuracy": 0.49756044670931365,
+      "precision": {
+        "macro": 0.5658799350670268,
+        "micro": 0.3439770139867722,
+        "weighted": 0.5631266494913413
+      },
+      "recall": {
+        "macro": 0.423550527745253,
+        "micro": 0.3439770139867722,
+        "weighted": 0.3439770139867722
+      },
+      "f1": {
+        "macro": 0.4363004680540724,
+        "micro": 0.3439770139867722,
+        "weighted": 0.3924312191231278
+      },
+      "mcc": 0.37534919137416106,
+      "cohen_kappa": 0.34175470939515173,
+      "hamming_loss": 0.6560229860132278
+    },
+    "warnings": []
+  },
+  {
+    "name": "extra_trees_bounded",
+    "status": "completed",
+    "parameters": {
+      "n_estimators": 60,
+      "max_depth": 16,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "n_jobs": 2
+    },
+    "fit_seconds": 42.74844699999994,
+    "validation_score_seconds": 3.0460425000001123,
+    "serialized_model_bytes": 3836061,
+    "validation_metrics": {
+      "accuracy_top1": 0.46275615309552204,
+      "balanced_accuracy": 0.5367851515567659,
+      "top3_accuracy": 0.574216632332213,
+      "top5_accuracy": 0.6236040333947739,
+      "precision": {
+        "macro": 0.7001187851204242,
+        "micro": 0.46275615309552204,
+        "weighted": 0.7262194876300642
+      },
+      "recall": {
+        "macro": 0.5367851515567659,
+        "micro": 0.46275615309552204,
+        "weighted": 0.46275615309552204
+      },
+      "f1": {
+        "macro": 0.5620503332699885,
+        "micro": 0.46275615309552204,
+        "weighted": 0.5272478580506529
+      },
+      "mcc": 0.48645811317866366,
+      "cohen_kappa": 0.4608664241245991,
+      "hamming_loss": 0.5372438469044779
+    },
+    "warnings": []
+  },
+  {
+    "name": "catboost_bounded",
+    "status": "completed",
+    "parameters": {
+      "iterations": 6,
+      "depth": 4,
+      "learning_rate": 0.1,
+      "thread_count": 2
+    },
+    "fit_seconds": 249.22558030000073,
+    "validation_score_seconds": 1.2618712999992567,
+    "serialized_model_bytes": 5271304,
+    "validation_metrics": {
+      "accuracy_top1": 0.10479236690881492,
+      "balanced_accuracy": 0.043121272607217064,
+      "top3_accuracy": 0.20166973869673643,
+      "top5_accuracy": 0.26574867179876394,
+      "precision": {
+        "macro": 0.055904772743838496,
+        "micro": 0.10479236690881492,
+        "weighted": 0.1272799876842876
+      },
+      "recall": {
+        "macro": 0.043121272607217064,
+        "micro": 0.10479236690881492,
+        "weighted": 0.10479236690881492
+      },
+      "f1": {
+        "macro": 0.03773043143967381,
+        "micro": 0.10479236690881492,
+        "weighted": 0.08911639685608114
+      },
+      "mcc": 0.12363392138694897,
+      "cohen_kappa": 0.0989913692143245,
+      "hamming_loss": 0.8952076330911851
+    },
+    "warnings": []
+  },
+  {
+    "name": "lightgbm_bounded",
+    "status": "completed",
+    "parameters": {
+      "n_estimators": 5,
+      "num_leaves": 15,
+      "max_depth": 12,
+      "n_jobs": 2
+    },
+    "fit_seconds": 12.625721699998394,
+    "validation_score_seconds": 0.9576340999992681,
+    "serialized_model_bytes": 250499,
+    "validation_metrics": {
+      "accuracy_top1": 0.6830207090968231,
+      "balanced_accuracy": 0.713298449227988,
+      "top3_accuracy": 0.787704651414941,
+      "top5_accuracy": 0.8188225089450287,
+      "precision": {
+        "macro": 0.6771565432528315,
+        "micro": 0.6830207090968231,
+        "weighted": 0.7771930154487642
+      },
+      "recall": {
+        "macro": 0.713298449227988,
+        "micro": 0.6830207090968231,
+        "weighted": 0.6830207090968231
+      },
+      "f1": {
+        "macro": 0.662941951911406,
+        "micro": 0.6830207090968231,
+        "weighted": 0.7090482796497004
+      },
+      "mcc": 0.6821651064130876,
+      "cohen_kappa": 0.6819589965408224,
+      "hamming_loss": 0.31697929090317684
+    },
+    "warnings": [
+      "The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead."
+    ]
+  }
+]

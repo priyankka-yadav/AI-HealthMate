@@ -1,0 +1,1221 @@
+DISEASE DATASET AUDIT — PHASE 1
+===========================================================================
+Generated: 2026-11-13T10:21:26.309060+05:30
+Read-only source and artifact audit. Scope: C:\Users\admin\Desktop\Minor_Project\Member 3\disease2
+
+Inventory and alignment
+Raw: C:\Users\admin\Desktop\Minor_Project\Member 3\disease2\data\original_dataset\raw_disease_symptom_dataset.csv — 246,945 rows, 378 columns, target diseases, 377 symptom features.
+Cleaned: C:\Users\admin\Desktop\Minor_Project\Member 3\disease2\data\cleaned_dataset\cleaned_disease_symptom_dataset.csv — 184,454 rows, 378 columns, 413 diseases, 377 symptom features.
+Symptom list: 377 unique entries; ordered names match cleaned features exactly: True; raw feature order also matches: True.
+Model: OneVsRestClassifier / LogisticRegression; 413 OvR estimators; 377 features. Saved encoder: 413 labels, matches sorted cleaned labels: True.
+Runtime sklearn 1.9.1; loaded artifacts warn they were saved under sklearn 1.9.0.
+
+Cleaning and imbalance
+Raw: 246,945 rows, 773 disease names, 57,298 exact duplicate full rows. After duplicate removal: 189,647.
+Raw duplicate-removed labels with >=50 rows: 413; labels removed below threshold: 360; rows removed by threshold: 5,193.
+Cleaned: 184,454 rows, 413 labels; no missing values, no empty symptom rows, all feature values in {0,1}, no duplicate full rows.
+Raw per-label counts: min 1, median 168, mean 319.46, max 1219; count bins <10: 96, 10-19: 70, 20-49: 80, >=50: 527.
+Clean counts: min 50, median 307, mean 446.62, max 1219; bins 50-99: 65, 100-199: 83, 200-499: 101, >=500: 164.
+
+Exact disease sample counts (raw rows | cleaned rows)
+abdominal aortic aneurysm | 138 | 0
+abdominal hernia | 407 | 265
+abscess of nose | 290 | 151
+abscess of the lung | 19 | 0
+abscess of the pharynx | 341 | 164
+acanthosis nigricans | 30 | 0
+acariasis | 36 | 0
+achalasia | 84 | 0
+acne | 496 | 306
+actinic keratosis | 909 | 808
+acute bronchiolitis | 1204 | 1204
+acute bronchitis | 1213 | 1213
+acute bronchospasm | 906 | 812
+acute fatty liver of pregnancy (aflp) | 9 | 0
+acute glaucoma | 210 | 148
+acute kidney injury | 908 | 808
+acute otitis media | 683 | 537
+acute pancreatitis | 1207 | 1207
+acute respiratory distress syndrome (ards) | 451 | 300
+acute sinusitis | 906 | 828
+acute stress reaction | 910 | 799
+adhesive capsulitis of the shoulder | 73 | 0
+adjustment reaction | 503 | 311
+adrenal adenoma | 35 | 0
+adrenal cancer | 3 | 0
+alcohol abuse | 510 | 313
+alcohol intoxication | 351 | 160
+alcohol withdrawal | 665 | 520
+alcoholic liver disease | 246 | 99
+allergy | 905 | 803
+allergy to animals | 39 | 0
+alopecia | 340 | 173
+alzheimer disease | 336 | 172
+amblyopia | 47 | 0
+amyloidosis | 4 | 0
+amyotrophic lateral sclerosis (als) | 60 | 0
+anal fissure | 226 | 141
+anal fistula | 20 | 0
+anemia | 331 | 157
+anemia due to chronic kidney disease | 50 | 0
+anemia due to malignancy | 12 | 0
+anemia of chronic disease | 40 | 0
+angina | 906 | 826
+ankylosing spondylitis | 606 | 479
+anxiety | 1198 | 1198
+aortic valve disease | 451 | 284
+aphakia | 9 | 0
+aphthous ulcer | 244 | 137
+aplastic anemia | 70 | 0
+appendicitis | 903 | 808
+arrhythmia | 258 | 124
+arthritis of the hip | 1210 | 1210
+ascending cholangitis | 72 | 0
+asperger syndrome | 338 | 173
+aspergillosis | 10 | 0
+asthma | 904 | 814
+astigmatism | 321 | 156
+atelectasis | 99 | 0
+athlete's foot | 382 | 180
+atonic bladder | 71 | 0
+atrial fibrillation | 68 | 68
+atrial flutter | 240 | 134
+atrophic skin condition | 438 | 283
+atrophic vaginitis | 329 | 162
+atrophy of the corpus cavernosum | 47 | 0
+attention deficit hyperactivity disorder (adhd) | 507 | 310
+autism | 452 | 306
+autonomic nervous system disorder | 84 | 0
+avascular necrosis | 10 | 0
+balanitis | 454 | 298
+bell palsy | 685 | 534
+benign kidney cyst | 206 | 90
+benign paroxysmal positional vertical (bppv) | 443 | 285
+benign prostatic hyperplasia (bph) | 1206 | 1206
+benign vaginal discharge (leukorrhea) | 682 | 525
+bipolar disorder | 663 | 537
+birth trauma | 11 | 0
+bladder cancer | 125 | 66
+bladder disorder | 454 | 303
+bladder obstruction | 338 | 155
+blepharitis | 906 | 802
+blepharospasm | 6 | 0
+bone cancer | 83 | 0
+bone disorder | 255 | 91
+bone spur of the calcaneous | 31 | 0
+brachial neuritis | 907 | 824
+brain cancer | 227 | 140
+breast cancer | 6 | 0
+breast cyst | 22 | 0
+breast infection (mastitis) | 501 | 309
+broken tooth | 165 | 80
+bunion | 38 | 0
+burn | 57 | 0
+bursitis | 1208 | 1208
+callus | 513 | 322
+carbon monoxide poisoning | 88 | 0
+carcinoid syndrome | 2 | 0
+cardiac arrest | 346 | 155
+cardiomyopathy | 311 | 156
+carpal tunnel syndrome | 896 | 819
+cat scratch disease | 3 | 0
+cataract | 607 | 484
+celiac disease | 151 | 0
+cellulitis or abscess of mouth | 138 | 62
+central atherosclerosis | 18 | 0
+central retinal artery or vein occlusion | 69 | 0
+cerebral edema | 104 | 0
+cerebral palsy | 139 | 0
+cervical cancer | 97 | 0
+cervical disorder | 43 | 0
+cervicitis | 384 | 184
+chalazion | 678 | 524
+chickenpox | 104 | 0
+chlamydia | 165 | 0
+cholecystitis | 1204 | 1204
+choledocholithiasis | 441 | 288
+cholesteatoma | 31 | 0
+chondromalacia of the patella | 53 | 0
+chorioretinitis | 76 | 0
+chronic back pain | 899 | 805
+chronic constipation | 913 | 827
+chronic glaucoma | 668 | 522
+chronic inflammatory demyelinating polyneuropathy (cidp) | 18 | 0
+chronic kidney disease | 10 | 0
+chronic knee pain | 150 | 150
+chronic obstructive pulmonary disease (copd) | 906 | 812
+chronic otitis media | 669 | 521
+chronic pain disorder | 677 | 528
+chronic pancreatitis | 297 | 149
+chronic rheumatic fever | 169 | 77
+chronic sinusitis | 657 | 507
+chronic ulcer | 1 | 0
+cirrhosis | 331 | 163
+coagulation (bleeding) disorder | 90 | 0
+cold sore | 192 | 79
+colonic polyp | 339 | 168
+colorectal cancer | 15 | 0
+common cold | 905 | 813
+complex regional pain syndrome | 1217 | 1217
+concussion | 1191 | 1191
+conduct disorder | 679 | 517
+conductive hearing loss | 598 | 485
+congenital heart defect | 36 | 0
+congenital malformation syndrome | 13 | 0
+conjunctivitis | 909 | 825
+conjunctivitis due to allergy | 1215 | 1215
+conjunctivitis due to bacteria | 154 | 0
+conjunctivitis due to virus | 681 | 521
+connective tissue disorder | 3 | 0
+contact dermatitis | 909 | 823
+conversion disorder | 20 | 0
+cornea infection | 903 | 816
+corneal abrasion | 500 | 307
+corneal disorder | 676 | 524
+coronary atherosclerosis | 112 | 100
+cranial nerve palsy | 340 | 172
+crohn disease | 376 | 273
+croup | 904 | 807
+crushing injury | 63 | 0
+cryptococcosis | 11 | 0
+cryptorchidism | 5 | 0
+cushing syndrome | 9 | 0
+cyst of the eyelid | 18 | 0
+cystic fibrosis | 15 | 0
+cysticercosis | 36 | 0
+cystitis | 1219 | 1219
+de quervain disease | 92 | 62
+decubitus ulcer | 10 | 0
+deep vein thrombosis (dvt) | 240 | 89
+degenerative disc disease | 909 | 810
+delirium | 598 | 460
+dementia | 339 | 175
+dengue fever | 3 | 0
+dental caries | 1185 | 1185
+depression | 912 | 830
+dermatitis due to sun exposure | 446 | 293
+developmental disability | 911 | 825
+deviated nasal septum | 607 | 488
+diabetes | 1 | 0
+diabetes insipidus | 12 | 0
+diabetic ketoacidosis | 673 | 526
+diabetic kidney disease | 2 | 0
+diabetic peripheral neuropathy | 452 | 294
+diabetic retinopathy | 456 | 295
+diaper rash | 897 | 809
+dislocation of the ankle | 21 | 0
+dislocation of the elbow | 84 | 65
+dislocation of the finger | 18 | 0
+dislocation of the foot | 19 | 0
+dislocation of the hip | 6 | 0
+dislocation of the knee | 3 | 0
+dislocation of the patella | 3 | 0
+dislocation of the shoulder | 64 | 0
+dislocation of the vertebra | 38 | 0
+dislocation of the wrist | 45 | 0
+dissociative disorder | 91 | 0
+diverticulitis | 1214 | 1214
+diverticulosis | 673 | 518
+down syndrome | 127 | 0
+drug abuse | 603 | 471
+drug abuse (barbiturates) | 62 | 0
+drug abuse (cocaine) | 281 | 214
+drug abuse (methamphetamine) | 330 | 155
+drug abuse (opioids) | 604 | 486
+drug poisoning due to medication | 208 | 93
+drug reaction | 909 | 811
+drug withdrawal | 255 | 93
+dry eye of unknown cause | 861 | 787
+dumping syndrome | 4 | 0
+dyshidrosis | 83 | 0
+dysthymic disorder | 499 | 317
+ear drum damage | 907 | 819
+ear wax impaction | 678 | 529
+eating disorder | 494 | 302
+ectopic pregnancy | 341 | 177
+ectropion | 38 | 0
+eczema | 1207 | 1207
+edward syndrome | 6 | 0
+emphysema | 31 | 0
+empyema | 6 | 0
+encephalitis | 94 | 0
+endocarditis | 83 | 0
+endometrial cancer | 88 | 0
+endometrial hyperplasia | 49 | 0
+endometriosis | 378 | 267
+endophthalmitis | 61 | 0
+envenomation from spider or animal bite | 455 | 302
+ependymoma | 19 | 0
+epididymitis | 511 | 320
+epidural hemorrhage | 10 | 0
+epilepsy | 75 | 56
+erectile dysfunction | 606 | 478
+erythema multiforme | 43 | 0
+esophageal cancer | 77 | 0
+esophageal varices | 3 | 0
+esophagitis | 1215 | 1215
+essential tremor | 195 | 74
+eustachian tube dysfunction (ear disorder) | 909 | 810
+extrapyramidal effect of drugs | 83 | 0
+eye alignment disorder | 453 | 289
+factitious disorder | 13 | 0
+female genitalia infection | 197 | 79
+female infertility of unknown cause | 28 | 0
+fetal alcohol syndrome | 7 | 0
+fibroadenoma | 97 | 0
+fibrocystic breast disease | 14 | 0
+fibromyalgia | 656 | 503
+flat feet | 33 | 0
+floaters | 24 | 0
+flu | 679 | 521
+fluid overload | 327 | 171
+folate deficiency | 44 | 0
+food allergy | 454 | 285
+foreign body in the ear | 25 | 0
+foreign body in the eye | 281 | 155
+foreign body in the gastrointestinal tract | 127 | 0
+foreign body in the nose | 1 | 0
+foreign body in the throat | 156 | 70
+foreign body in the vagina | 21 | 0
+fracture of the ankle | 36 | 0
+fracture of the arm | 437 | 391
+fracture of the facial bones | 449 | 290
+fracture of the finger | 8 | 0
+fracture of the foot | 14 | 0
+fracture of the hand | 111 | 98
+fracture of the jaw | 75 | 0
+fracture of the leg | 678 | 531
+fracture of the neck | 41 | 0
+fracture of the patella | 79 | 0
+fracture of the pelvis | 184 | 86
+fracture of the rib | 882 | 791
+fracture of the shoulder | 162 | 83
+fracture of the skull | 65 | 0
+fracture of the vertebra | 270 | 156
+friedrich ataxia | 5 | 0
+frostbite | 12 | 0
+fungal infection of the hair | 1212 | 1212
+fungal infection of the skin | 683 | 533
+g6pd enzyme deficiency | 6 | 0
+galactorrhea of unknown cause | 11 | 0
+gallstone | 904 | 812
+ganglion cyst | 675 | 530
+gas gangrene | 1 | 0
+gastritis | 679 | 527
+gastroduodenal ulcer | 683 | 526
+gastroesophageal reflux disease (gerd) | 448 | 302
+gastrointestinal hemorrhage | 1214 | 1214
+gastroparesis | 179 | 74
+genital herpes | 242 | 81
+gestational diabetes | 26 | 0
+glaucoma | 498 | 313
+glucocorticoid deficiency | 17 | 0
+goiter | 75 | 0
+gonorrhea | 131 | 0
+gout | 1211 | 1211
+granuloma inguinale | 10 | 0
+graves disease | 248 | 92
+guillain barre syndrome | 57 | 0
+gum disease | 894 | 803
+gynecomastia | 83 | 65
+hammer toe | 9 | 0
+hashimoto thyroiditis | 2 | 0
+head and neck cancer | 326 | 166
+head injury | 164 | 129
+headache after lumbar puncture | 169 | 77
+heart attack | 907 | 810
+heart block | 606 | 476
+heart contusion | 11 | 0
+heart failure | 903 | 813
+heat exhaustion | 264 | 138
+heat stroke | 1 | 0
+hemangioma | 676 | 514
+hemarthrosis | 9 | 0
+hematoma | 60 | 0
+hemiplegia | 504 | 310
+hemochromatosis | 3 | 0
+hemolytic anemia | 27 | 0
+hemophilia | 21 | 0
+hemorrhoids | 908 | 818
+hepatic encephalopathy | 45 | 0
+hepatitis due to a toxin | 357 | 163
+herniated disk | 908 | 828
+herpangina | 450 | 302
+hiatal hernia | 906 | 815
+hidradenitis suppurativa | 139 | 0
+high blood pressure | 1 | 0
+hirschsprung disease | 19 | 0
+hirsutism | 31 | 0
+histoplasmosis | 5 | 0
+hormone disorder | 55 | 0
+hpv | 13 | 0
+human immunodeficiency virus infection (hiv) | 2 | 0
+huntington disease | 1 | 0
+hydatidiform mole | 62 | 0
+hydrocele of the testicle | 227 | 140
+hydrocephalus | 155 | 72
+hydronephrosis | 340 | 165
+hypercalcemia | 10 | 0
+hypercholesterolemia | 8 | 0
+hyperemesis gravidarum | 912 | 815
+hypergammaglobulinemia | 1 | 0
+hyperhidrosis | 24 | 0
+hyperkalemia | 657 | 503
+hyperlipidemia | 3 | 0
+hypernatremia | 74 | 0
+hyperopia | 108 | 0
+hyperosmotic hyperketotic state | 5 | 0
+hypertension of pregnancy | 56 | 0
+hypertensive heart disease | 902 | 804
+hypertrophic obstructive cardiomyopathy (hocm) | 6 | 0
+hypocalcemia | 46 | 0
+hypoglycemia | 1215 | 1215
+hypokalemia | 478 | 387
+hyponatremia | 495 | 312
+hypothermia | 13 | 0
+hypothyroidism | 74 | 0
+hypovolemia | 424 | 287
+idiopathic absence of menstruation | 493 | 292
+idiopathic excessive menstruation | 906 | 832
+idiopathic infrequent menstruation | 50 | 0
+idiopathic irregular menstrual cycle | 908 | 815
+idiopathic nonmenstrual bleeding | 98 | 0
+idiopathic painful menstruation | 906 | 805
+ileus | 449 | 292
+impetigo | 683 | 523
+impulse control disorder | 335 | 167
+indigestion | 447 | 291
+induced abortion | 287 | 157
+infection of open wound | 35 | 0
+infectious gastroenteritis | 1212 | 1212
+ingrown toe nail | 604 | 469
+inguinal hernia | 402 | 373
+injury of the ankle | 182 | 132
+injury to internal organ | 131 | 0
+injury to the abdomen | 64 | 0
+injury to the arm | 1209 | 1209
+injury to the face | 455 | 279
+injury to the finger | 7 | 0
+injury to the hand | 126 | 71
+injury to the hip | 16 | 0
+injury to the knee | 53 | 0
+injury to the leg | 1206 | 1206
+injury to the shoulder | 510 | 317
+injury to the spinal cord | 29 | 0
+injury to the trunk | 905 | 803
+insect bite | 669 | 516
+insulin overdose | 9 | 0
+interstitial lung disease | 511 | 336
+intertrigo (skin condition) | 105 | 0
+intestinal cancer | 49 | 0
+intestinal disease | 383 | 186
+intestinal malabsorption | 161 | 66
+intestinal obstruction | 445 | 288
+intracerebral hemorrhage | 603 | 466
+intracranial abscess | 12 | 0
+intracranial hemorrhage | 322 | 151
+intussusception | 4 | 0
+iridocyclitis | 496 | 301
+iron deficiency anemia | 683 | 530
+irritable bowel syndrome | 510 | 323
+ischemia of the bowel | 283 | 97
+ischemic heart disease | 886 | 797
+itching of unknown cause | 504 | 312
+jaw disorder | 336 | 168
+joint effusion | 449 | 292
+juvenile rheumatoid arthritis | 33 | 0
+kaposi sarcoma | 1 | 0
+kidney cancer | 80 | 0
+kidney disease due to longstanding hypertension | 17 | 0
+kidney failure | 282 | 161
+kidney stone | 904 | 792
+knee ligament or meniscus tear | 106 | 64
+labyrinthitis | 654 | 504
+lactose intolerance | 137 | 0
+laryngitis | 678 | 522
+lateral epicondylitis (tennis elbow) | 337 | 175
+leukemia | 10 | 0
+lewy body dementia | 79 | 0
+lice | 65 | 0
+lichen planus | 9 | 0
+lichen simplex | 59 | 0
+lipoma | 684 | 517
+liver cancer | 49 | 0
+liver disease | 1209 | 1209
+lumbago | 156 | 69
+lung cancer | 51 | 0
+lung contusion | 15 | 0
+lyme disease | 211 | 86
+lymphadenitis | 453 | 290
+lymphangitis | 3 | 0
+lymphedema | 505 | 315
+lymphogranuloma venereum | 20 | 0
+lymphoma | 133 | 0
+macular degeneration | 909 | 817
+magnesium deficiency | 35 | 0
+malaria | 15 | 0
+male genitalia infection | 138 | 0
+malignant hypertension | 181 | 83
+marijuana abuse | 1210 | 1210
+mastectomy | 17 | 0
+mastoiditis | 144 | 0
+meckel diverticulum | 4 | 0
+melanoma | 271 | 156
+meniere disease | 281 | 160
+meningioma | 18 | 0
+meningitis | 297 | 159
+menopause | 76 | 0
+metabolic disorder | 34 | 0
+metastatic cancer | 27 | 0
+migraine | 221 | 203
+missed abortion | 375 | 260
+mitral valve disease | 504 | 304
+mittelschmerz | 53 | 0
+molluscum contagiosum | 511 | 313
+mononeuritis | 676 | 530
+mononucleosis | 331 | 159
+moyamoya disease | 12 | 0
+mucositis | 289 | 156
+multiple myeloma | 51 | 0
+multiple sclerosis | 910 | 825
+mumps | 45 | 0
+muscle spasm | 678 | 522
+muscular dystrophy | 45 | 0
+myasthenia gravis | 134 | 50
+myelodysplastic syndrome | 3 | 0
+myocarditis | 1 | 0
+myoclonus | 11 | 0
+myopia | 448 | 292
+myositis | 137 | 0
+narcolepsy | 186 | 79
+nasal polyp | 356 | 164
+necrotizing fasciitis | 3 | 0
+neonatal jaundice | 34 | 0
+nerve impingement near the shoulder | 280 | 159
+neuralgia | 684 | 529
+neurofibromatosis | 30 | 0
+neuropathy due to drugs | 40 | 0
+neurosis | 902 | 801
+nonalcoholic liver disease (nash) | 62 | 0
+noninfectious gastroenteritis | 1206 | 1206
+normal pressure hydrocephalus | 26 | 0
+nose disorder | 1218 | 1218
+obesity | 3 | 0
+obsessive compulsive disorder (ocd) | 454 | 286
+obstructive sleep apnea (osa) | 1196 | 1196
+omphalitis | 7 | 0
+onychomycosis | 505 | 309
+open wound due to trauma | 1 | 0
+open wound from surgical incision | 7 | 0
+open wound of the abdomen | 3 | 0
+open wound of the arm | 10 | 0
+open wound of the back | 9 | 0
+open wound of the cheek | 1 | 0
+open wound of the chest | 1 | 0
+open wound of the ear | 33 | 0
+open wound of the eye | 32 | 0
+open wound of the face | 3 | 0
+open wound of the finger | 4 | 0
+open wound of the foot | 27 | 0
+open wound of the hand | 4 | 0
+open wound of the head | 1 | 0
+open wound of the jaw | 2 | 0
+open wound of the knee | 1 | 0
+open wound of the lip | 26 | 0
+open wound of the mouth | 95 | 0
+open wound of the neck | 32 | 0
+open wound of the nose | 11 | 0
+open wound of the shoulder | 4 | 0
+oppositional disorder | 431 | 389
+optic neuritis | 10 | 0
+oral leukoplakia | 4 | 0
+oral mucosal lesion | 606 | 492
+oral thrush (yeast infection) | 681 | 529
+orbital cellulitis | 170 | 80
+orthostatic hypotension | 283 | 146
+osteoarthritis | 896 | 796
+osteochondroma | 211 | 82
+osteochondrosis | 109 | 0
+osteomyelitis | 188 | 75
+osteoporosis | 378 | 272
+otitis externa (swimmer's ear) | 904 | 808
+otitis media | 910 | 807
+otosclerosis | 19 | 0
+ovarian cancer | 19 | 0
+ovarian cyst | 499 | 293
+ovarian torsion | 67 | 0
+overflow incontinence | 212 | 81
+pain after an operation | 908 | 806
+pain disorder affecting the neck | 387 | 266
+pancreatic cancer | 204 | 84
+panic attack | 188 | 67
+panic disorder | 909 | 810
+parasitic disease | 74 | 0
+parathyroid adenoma | 18 | 0
+parkinson disease | 513 | 315
+paronychia | 438 | 277
+paroxysmal supraventricular tachycardia | 375 | 261
+paroxysmal ventricular tachycardia | 671 | 517
+pelvic fistula | 5 | 0
+pelvic inflammatory disease | 900 | 804
+pelvic organ prolapse | 438 | 291
+pemphigus | 7 | 0
+pericarditis | 147 | 0
+peripheral arterial disease | 113 | 101
+peripheral arterial embolism | 135 | 0
+peripheral nerve disorder | 1215 | 1215
+perirectal infection | 137 | 0
+peritonitis | 381 | 179
+peritonsillar abscess | 246 | 85
+persistent vomiting of unknown cause | 186 | 87
+personality disorder | 911 | 816
+peyronie disease | 21 | 0
+pharyngitis | 19 | 0
+phimosis | 60 | 0
+pilonidal cyst | 339 | 168
+pinguecula | 6 | 0
+pinworm infection | 87 | 0
+pituitary adenoma | 29 | 0
+pituitary disorder | 30 | 0
+pityriasis rosea | 71 | 0
+placenta previa | 9 | 0
+placental abruption | 14 | 0
+plantar fasciitis | 199 | 87
+pleural effusion | 607 | 480
+pneumoconiosis | 14 | 0
+pneumonia | 1212 | 1212
+pneumothorax | 296 | 155
+poisoning due to analgesics | 66 | 0
+poisoning due to anticonvulsants | 41 | 0
+poisoning due to antidepressants | 29 | 0
+poisoning due to antihypertensives | 17 | 0
+poisoning due to antimicrobial drugs | 97 | 0
+poisoning due to antipsychotics | 10 | 0
+poisoning due to ethylene glycol | 24 | 0
+poisoning due to gas | 194 | 69
+poisoning due to opioids | 9 | 0
+poisoning due to sedatives | 126 | 0
+polycystic kidney disease | 183 | 118
+polycystic ovarian syndrome (pcos) | 268 | 148
+polycythemia vera | 49 | 0
+polymyalgia rheumatica | 136 | 0
+post-traumatic stress disorder (ptsd) | 607 | 492
+postoperative infection | 111 | 0
+postpartum depression | 494 | 306
+preeclampsia | 217 | 204
+pregnancy | 13 | 0
+premature atrial contractions (pacs) | 220 | 81
+premature ovarian failure | 48 | 0
+premature rupture of amniotic membrane | 9 | 0
+premature ventricular contractions (pvcs) | 325 | 159
+premenstrual tension syndrome | 137 | 0
+presbyacusis | 55 | 0
+presbyopia | 212 | 70
+priapism | 6 | 0
+primary immunodeficiency | 36 | 0
+primary insomnia | 190 | 77
+primary kidney disease | 34 | 0
+primary thrombocythemia | 3 | 0
+problem during pregnancy | 913 | 820
+prostate cancer | 135 | 104
+prostatitis | 681 | 510
+protein deficiency | 64 | 0
+pseudohypoparathyroidism | 12 | 0
+pseudotumor cerebri | 48 | 0
+psoriasis | 912 | 825
+psychosexual disorder | 168 | 87
+psychotic disorder | 902 | 802
+pterygium | 215 | 76
+pulmonary congestion | 497 | 304
+pulmonary embolism | 880 | 791
+pulmonary eosinophilia | 185 | 84
+pulmonary fibrosis | 118 | 67
+pulmonary hypertension | 446 | 284
+pulmonic valve disease | 11 | 0
+pyelonephritis | 903 | 803
+pyloric stenosis | 16 | 0
+pyogenic skin infection | 911 | 834
+raynaud disease | 12 | 0
+reactive arthritis | 10 | 0
+rectal disorder | 902 | 808
+restless leg syndrome | 283 | 156
+retinal detachment | 280 | 154
+retinopathy due to high blood pressure | 138 | 0
+rhabdomyolysis | 16 | 0
+rheumatic fever | 2 | 0
+rheumatoid arthritis | 678 | 518
+rocky mountain spotted fever | 1 | 0
+rosacea | 678 | 521
+rotator cuff injury | 111 | 0
+salivary gland disorder | 62 | 0
+sarcoidosis | 330 | 161
+scabies | 187 | 83
+scar | 256 | 91
+scarlet fever | 90 | 0
+schizophrenia | 890 | 811
+sciatica | 668 | 521
+scleritis | 46 | 0
+scleroderma | 338 | 170
+scoliosis | 171 | 86
+scurvy | 4 | 0
+seasonal allergies (hay fever) | 910 | 816
+sebaceous cyst | 913 | 821
+seborrheic dermatitis | 880 | 800
+seborrheic keratosis | 870 | 782
+sensorineural hearing loss | 681 | 529
+sepsis | 909 | 824
+septic arthritis | 62 | 0
+shingles (herpes zoster) | 379 | 244
+sialoadenitis | 509 | 318
+sick sinus syndrome | 158 | 120
+sickle cell anemia | 226 | 136
+sickle cell crisis | 913 | 808
+sinus bradycardia | 909 | 814
+sjogren syndrome | 92 | 0
+skin cancer | 661 | 519
+skin disorder | 676 | 520
+skin pigmentation disorder | 909 | 805
+skin polyp | 897 | 807
+smoking or tobacco addiction | 883 | 792
+social phobia | 511 | 309
+soft tissue sarcoma | 171 | 89
+somatization disorder | 79 | 0
+spermatocele | 81 | 0
+spherocytosis | 5 | 0
+spina bifida | 82 | 0
+spinal stenosis | 1207 | 1207
+spinocerebellar ataxia | 8 | 0
+spondylitis | 451 | 292
+spondylolisthesis | 673 | 514
+spondylosis | 1216 | 1216
+spontaneous abortion | 1212 | 1212
+sporotrichosis | 3 | 0
+sprain or strain | 1212 | 1212
+stenosis of the tear duct | 102 | 0
+stomach cancer | 155 | 65
+strep throat | 1210 | 1210
+stress incontinence | 255 | 91
+stricture of the esophagus | 86 | 0
+stroke | 642 | 478
+stye | 908 | 832
+subacute thyroiditis | 30 | 0
+subarachnoid hemorrhage | 140 | 0
+subconjunctival hemorrhage | 249 | 143
+subdural hemorrhage | 139 | 0
+substance-related mental disorder | 213 | 88
+syndrome of inappropriate secretion of adh (siadh) | 4 | 0
+syphilis | 30 | 0
+syringomyelia | 14 | 0
+systemic lupus erythematosis (sle) | 159 | 0
+teething syndrome | 438 | 290
+temporary or benign blood in urine | 897 | 803
+temporomandibular joint disorder | 341 | 172
+tendinitis | 678 | 533
+tension headache | 279 | 158
+testicular cancer | 10 | 0
+testicular disorder | 61 | 0
+testicular torsion | 90 | 0
+thalassemia | 1 | 0
+thoracic aortic aneurysm | 168 | 86
+thoracic outlet syndrome | 180 | 0
+threatened pregnancy | 905 | 818
+thrombocytopenia | 126 | 68
+thrombophlebitis | 451 | 292
+thyroid cancer | 9 | 0
+thyroid disease | 17 | 0
+thyroid nodule | 216 | 78
+tic (movement) disorder | 87 | 0
+tietze syndrome | 333 | 171
+tinnitus of unknown cause | 279 | 159
+tonsillar hypertrophy | 339 | 171
+tonsillitis | 446 | 286
+tooth abscess | 669 | 529
+tooth disorder | 671 | 511
+torticollis | 280 | 159
+tourette syndrome | 31 | 0
+toxic multinodular goiter | 79 | 0
+toxoplasmosis | 12 | 0
+tracheitis | 189 | 70
+transient ischemic attack | 655 | 525
+trichiasis | 30 | 0
+trichinosis | 10 | 0
+trichomonas infection | 339 | 161
+tricuspid valve disease | 9 | 0
+trigeminal neuralgia | 201 | 78
+trigger finger (finger disorder) | 87 | 0
+tuberculosis | 23 | 0
+tuberous sclerosis | 6 | 0
+turner syndrome | 1 | 0
+typhoid fever | 1 | 0
+ulcerative colitis | 377 | 269
+urethral disorder | 315 | 151
+urethral stricture | 279 | 157
+urethral valves | 35 | 0
+urethritis | 453 | 299
+urge incontinence | 495 | 293
+urinary tract infection | 910 | 815
+urinary tract obstruction | 683 | 532
+uterine atony | 219 | 194
+uterine cancer | 5 | 0
+uterine fibroids | 450 | 288
+uveitis | 19 | 0
+vacterl syndrome | 9 | 0
+vaginal cyst | 1215 | 1215
+vaginal yeast infection | 608 | 494
+vaginismus | 77 | 0
+vaginitis | 909 | 821
+valley fever | 9 | 0
+varicocele of the testicles | 682 | 530
+varicose veins | 113 | 101
+vasculitis | 299 | 163
+venous insufficiency | 336 | 168
+vertebrobasilar insufficiency | 23 | 0
+vesicoureteral reflux | 10 | 0
+viral exanthem | 601 | 492
+viral hepatitis | 35 | 0
+viral warts | 453 | 289
+vitamin a deficiency | 5 | 0
+vitamin b12 deficiency | 80 | 0
+vitamin d deficiency | 17 | 0
+vitreous degeneration | 341 | 169
+vitreous hemorrhage | 27 | 0
+vocal cord polyp | 90 | 0
+volvulus | 11 | 0
+von willebrand disease | 5 | 0
+vulvar cancer | 6 | 0
+vulvar disorder | 160 | 0
+vulvodynia | 1218 | 1218
+wernicke korsakoff syndrome | 6 | 0
+white blood cell disease | 504 | 313
+whooping cough | 43 | 0
+wilson disease | 14 | 0
+yeast infection | 470 | 291
+zenker diverticulum | 11 | 0
+
+Duplicate patterns and evaluation independence
+Unique cleaned symptom vectors: 166,033; repeated vector occurrences beyond first: 18,421.
+Identical vectors with conflicting disease labels: 12,104 unique patterns, affecting 30,525 rows.
+Unique vector pairs at exactly Hamming distance 1: 0. More-than-one-feature and semantic near-duplicates were not measured.
+Original split reconstruction (stratified 80/20, seed 42): 147,563 train / 36,891 test. Test rows with their exact vector also in training: 5,311 (14.40%); same-label matches 0; conflicting-label matches 5311.
+The verified baseline random split is not independent by symptom pattern. Since each row-level exact duplicate was removed, shared vectors are conflicting labels. For reliable future evaluation, group exact symptom vectors before splitting; patient IDs are not present, so patient-level grouping cannot be done.
+Largest conflict groups:
+21 rows / 21 labels: acute bronchitis, acute bronchospasm, acute kidney injury, acute respiratory distress syndrome (ards), anxiety, aortic valve disease, chronic obstructive pulmonary disease (copd), esophagitis, fracture of the rib, hyperkalemia, hypertensive heart disease, ischemic heart disease, kidney failure, mitral valve disease, paroxysmal ventricular tachycardia, pneumonia, pneumothorax, premature ventricular contractions (pvcs), sarcoidosis, sinus bradycardia, smoking or tobacco addiction
+19 rows / 19 labels: appendicitis, chronic constipation, diabetic ketoacidosis, diverticulitis, drug withdrawal, fluid overload, hepatitis due to a toxin, hyperemesis gravidarum, idiopathic absence of menstruation, infectious gastroenteritis, intestinal disease, intestinal obstruction, irritable bowel syndrome, liver disease, pelvic inflammatory disease, persistent vomiting of unknown cause, problem during pregnancy, pyelonephritis, white blood cell disease
+19 rows / 19 labels: appendicitis, chronic constipation, drug withdrawal, esophagitis, fluid overload, gastroduodenal ulcer, gastroparesis, hepatitis due to a toxin, hydronephrosis, intestinal obstruction, intracerebral hemorrhage, kidney failure, labyrinthitis, meningitis, migraine, noninfectious gastroenteritis, pain after an operation, trichomonas infection, ulcerative colitis
+18 rows / 18 labels: appendicitis, cervicitis, cholecystitis, chronic constipation, colonic polyp, diverticulosis, hemorrhoids, idiopathic irregular menstrual cycle, idiopathic painful menstruation, pancreatic cancer, peritonitis, problem during pregnancy, pyelonephritis, rectal disorder, spontaneous abortion, threatened pregnancy, vaginal cyst, vulvodynia
+17 rows / 17 labels: acute bronchiolitis, asthma, chronic obstructive pulmonary disease (copd), chronic otitis media, croup, diaper rash, ear drum damage, intestinal malabsorption, laryngitis, mononucleosis, nose disorder, pulmonary congestion, seasonal allergies (hay fever), strep throat, teething syndrome, tonsillar hypertrophy, tracheitis
+15 rows / 15 labels: abscess of nose, chronic otitis media, conjunctivitis, conjunctivitis due to virus, flu, interstitial lung disease, laryngitis, lymphadenitis, oral thrush (yeast infection), otitis externa (swimmer's ear), pneumonia, pulmonary fibrosis, strep throat, teething syndrome, tonsillar hypertrophy
+14 rows / 14 labels: abscess of nose, acute bronchiolitis, acute bronchitis, acute sinusitis, asthma, chronic obstructive pulmonary disease (copd), conjunctivitis due to virus, croup, ear wax impaction, interstitial lung disease, pneumonia, pulmonary eosinophilia, tonsillar hypertrophy, tracheitis
+14 rows / 14 labels: abscess of the pharynx, acute bronchospasm, acute sinusitis, chronic sinusitis, flu, interstitial lung disease, lymphadenitis, nose disorder, oral mucosal lesion, otitis externa (swimmer's ear), otitis media, pneumonia, seasonal allergies (hay fever), sialoadenitis
+14 rows / 14 labels: acute kidney injury, chronic constipation, chronic pancreatitis, fluid overload, gastritis, gastrointestinal hemorrhage, gastroparesis, hepatitis due to a toxin, hydronephrosis, ovarian cyst, peritonitis, pyelonephritis, urethral disorder, white blood cell disease
+14 rows / 14 labels: alcohol abuse, attention deficit hyperactivity disorder (adhd), bipolar disorder, conduct disorder, delirium, developmental disability, drug poisoning due to medication, dysthymic disorder, hypoglycemia, impulse control disorder, malignant hypertension, marijuana abuse, panic disorder, post-traumatic stress disorder (ptsd)
+13 rows / 13 labels: abdominal hernia, appendicitis, chronic constipation, cystitis, ectopic pregnancy, hydronephrosis, idiopathic painful menstruation, ileus, irritable bowel syndrome, preeclampsia, problem during pregnancy, ulcerative colitis, vaginitis
+13 rows / 13 labels: acute pancreatitis, crohn disease, diverticulosis, gastritis, hyperemesis gravidarum, hypovolemia, indigestion, intestinal disease, intestinal malabsorption, persistent vomiting of unknown cause, stomach cancer, ulcerative colitis, white blood cell disease
+13 rows / 13 labels: angina, asthma, cardiomyopathy, coronary atherosclerosis, heart attack, heart failure, hypertensive heart disease, panic disorder, paroxysmal supraventricular tachycardia, premature ventricular contractions (pvcs), pulmonary embolism, pulmonary fibrosis, thoracic aortic aneurysm
+12 rows / 12 labels: acne, actinic keratosis, allergy, athlete's foot, balanitis, dermatitis due to sun exposure, drug reaction, fungal infection of the skin, impetigo, molluscum contagiosum, onychomycosis, seborrheic dermatitis
+12 rows / 12 labels: acute glaucoma, astigmatism, corneal disorder, diabetic retinopathy, dry eye of unknown cause, foreign body in the eye, glaucoma, iridocyclitis, macular degeneration, myopia, presbyopia, subconjunctival hemorrhage
+12 rows / 12 labels: acute kidney injury, crohn disease, diverticulosis, drug withdrawal, esophagitis, fluid overload, intestinal disease, ischemia of the bowel, pain after an operation, trichomonas infection, ulcerative colitis, white blood cell disease
+12 rows / 12 labels: alcohol abuse, alzheimer disease, asperger syndrome, attention deficit hyperactivity disorder (adhd), dementia, developmental disability, drug abuse, oppositional disorder, personality disorder, post-traumatic stress disorder (ptsd), psychotic disorder, substance-related mental disorder
+11 rows / 11 labels: abscess of the pharynx, aortic valve disease, atrial flutter, chronic rheumatic fever, heart attack, heart block, ischemic heart disease, kidney failure, pleural effusion, thoracic aortic aneurysm, tietze syndrome
+11 rows / 11 labels: acne, actinic keratosis, contact dermatitis, dermatitis due to sun exposure, psoriasis, rosacea, scar, skin disorder, skin pigmentation disorder, skin polyp, viral warts
+11 rows / 11 labels: actinic keratosis, athlete's foot, callus, contact dermatitis, eczema, fungal infection of the skin, insect bite, molluscum contagiosum, psoriasis, pyogenic skin infection, skin pigmentation disorder
+
+Symptom and label quality
+Columns are binary with no nulls; active symptoms per row min 1, median 5, mean 5.47, max 12.
+Zero-support features (69): emotional symptoms, elbow weakness, pus in sputum, bowlegged or knock-kneed, recent weight loss, underweight, scanty menstrual flow, arm cramps or spasms, abnormal appearing tongue, pallor, shoulder cramps or spasms, joint stiffness or tightness, wrist weakness, eye strain, pus in urine, abnormal size or shape of ear, low back weakness, excessive growth, elbow cramps or spasms, feeling hot and cold, unwanted hair, nailbiting, hip swelling, incontinence of stool, foot or toe cramps or spasms, foot or toe lump or mass, low back swelling, hip lump or mass, premenstrual tension or irritability, feeling hot, feet turned in, pelvic pressure, elbow stiffness or tightness, mass on ear, throat irritation, swollen tongue, disturbance of smell or taste, discharge in stools, pupils unequal, thirst, sleepwalking, skin oiliness, knee cramps or spasms, posture problems, bleeding in mouth, tongue bleeding, change in skin mole size or color, polyuria, vaginal bleeding after menopause, infrequent menstruation, mass on vulva, jaw pain, itching of scrotum, eyelid retracted, elbow lump or mass, tongue pain, hand or finger cramps or spasms, skin pain, low back stiffness or tightness, skin on head or neck looks infected, stuttering or stammering, problems with orgasm, nose deformity, lump over jaw, hip weakness, back swelling, ankle stiffness or tightness, ankle weakness, neck weakness.
+“regurgitation.1” appears to be a parser-mangled duplicate column header; origin not verified. Feature names mix symptoms, broad groupings, exam/behavior findings and vague concepts. Binary representation has no severity, time course, negation or demographic context.
+No clinician-reviewed synonym map or medical ontology is present. Existing cleaning only strips/case-normalizes; do not merge labels based on string similarity alone.
+Weak class skin polyp support: 807; prior random split recall 14.91% / F1 23.08%. Most common feature supports: skin swelling=512, skin moles=445, warts=424, irregular appearing scalp=421, acne or pimples=413, abnormal appearing skin=412, skin growth=410, skin dryness, peeling, scaliness, or roughness=400, skin irritation=400, itching of skin=395, skin lesion=394.
+
+Provenance and limitations
+src/preprocess.py names Hugging Face dhivyeshrk/Disease-Symptom-Extensive-Clean / Kaggle / “Clinical Databases” and states MIT. This is code-comment metadata, not record-level provenance. Local rows have no source IDs, patient IDs or collection methodology. Do not describe them as verified clinical patient observations. HF repository page displays MIT and schema/counts consistent with local raw CSV; this does not validate clinical independence or record authenticity.
+Data and model artifacts were not modified. This report is newly created.
+
+Full cleaned feature support counts
+anxiety and nervousness | 7021
+depression | 7718
+shortness of breath | 15965
+depressive or psychotic symptoms | 10870
+sharp chest pain | 18044
+dizziness | 12358
+insomnia | 7281
+abnormal involuntary movements | 7188
+chest tightness | 7226
+palpitations | 4500
+irregular heartbeat | 4199
+breathing fast | 413
+hoarse voice | 1916
+sore throat | 10941
+difficulty speaking | 4043
+cough | 18554
+nasal congestion | 12969
+throat swelling | 932
+diminished hearing | 3775
+lump in throat | 189
+throat feels tight | 1432
+difficulty in swallowing | 3719
+skin swelling | 11134
+retention of urine | 5844
+groin mass | 1039
+leg pain | 12813
+hip pain | 7827
+suprapubic pain | 5992
+blood in stool | 6266
+lack of growth | 1798
+emotional symptoms | 0
+elbow weakness | 0
+back weakness | 46
+pus in sputum | 0
+symptoms of the scrotum and testes | 1399
+swelling of scrotum | 1293
+pain in testicles | 1639
+flatulence | 357
+pus draining from ear | 524
+jaundice | 1006
+mass in scrotum | 769
+white discharge from eye | 2351
+irritable infant | 1558
+abusing alcohol | 5388
+fainting | 4969
+hostile behavior | 5871
+drug abuse | 3925
+sharp abdominal pain | 24659
+feeling ill | 2879
+vomiting | 21744
+headache | 18350
+nausea | 18626
+diarrhea | 8375
+vaginal itching | 2827
+vaginal dryness | 105
+painful urination | 6314
+involuntary urination | 4257
+pain during intercourse | 947
+frequent urination | 5350
+lower abdominal pain | 12003
+vaginal discharge | 4888
+blood in urine | 4916
+hot flashes | 892
+intermenstrual bleeding | 4693
+hand or finger pain | 5540
+wrist pain | 4080
+hand or finger swelling | 3664
+arm pain | 9738
+wrist swelling | 2878
+arm stiffness or tightness | 1874
+arm swelling | 2101
+hand or finger stiffness or tightness | 866
+wrist stiffness or tightness | 232
+lip swelling | 3888
+toothache | 2087
+abnormal appearing skin | 11883
+skin lesion | 9086
+acne or pimples | 6020
+dry lips | 157
+facial pain | 6083
+mouth ulcer | 2027
+skin growth | 7619
+eye deviation | 401
+diminished vision | 6050
+double vision | 3210
+cross-eyed | 151
+symptoms of eye | 5848
+pain in eye | 6499
+eye moves abnormally | 305
+abnormal movement of eyelid | 1380
+foreign body sensation in eye | 3589
+irregular appearing scalp | 6362
+swollen lymph nodes | 926
+back pain | 18418
+neck pain | 8519
+low back pain | 9408
+pain of the anus | 2317
+pain during pregnancy | 4265
+pelvic pain | 7781
+impotence | 1509
+infant spitting up | 34
+vomiting blood | 2441
+regurgitation | 1742
+burning abdominal pain | 11021
+restlessness | 1980
+symptoms of infants | 156
+wheezing | 4276
+peripheral edema | 6543
+neck mass | 1223
+ear pain | 8543
+jaw swelling | 1774
+mouth dryness | 811
+neck swelling | 1605
+knee pain | 6566
+foot or toe pain | 5715
+bowlegged or knock-kneed | 0
+ankle pain | 3369
+bones are painful | 2485
+knee weakness | 855
+elbow pain | 3914
+knee swelling | 3122
+skin moles | 5033
+knee lump or mass | 565
+weight gain | 2141
+problems with movement | 6617
+knee stiffness or tightness | 941
+leg swelling | 4908
+foot or toe swelling | 3072
+heartburn | 5535
+smoking problems | 1435
+muscle pain | 1283
+infant feeding problem | 594
+recent weight loss | 0
+problems with shape or size of breast | 36
+underweight | 0
+difficulty eating | 197
+scanty menstrual flow | 0
+vaginal pain | 2221
+vaginal redness | 1057
+vulvar irritation | 289
+weakness | 9176
+decreased heart rate | 1487
+increased heart rate | 2626
+bleeding or discharge from nipple | 160
+ringing in ear | 2206
+plugged feeling in ear | 3398
+itchy ear(s) | 855
+frontal headache | 1365
+fluid in ear | 2571
+neck stiffness or tightness | 625
+spots or clouds in vision | 3794
+eye redness | 4535
+lacrimation | 5581
+itchiness of eye | 5674
+blindness | 1324
+eye burns or stings | 2517
+itchy eyelid | 263
+feeling cold | 51
+decreased appetite | 5644
+excessive appetite | 284
+excessive anger | 5380
+loss of sensation | 8440
+focal weakness | 2101
+slurring words | 1068
+symptoms of the face | 1752
+disturbance of memory | 3901
+paresthesia | 5711
+side pain | 8874
+fever | 16532
+shoulder pain | 6374
+shoulder stiffness or tightness | 1163
+shoulder weakness | 77
+arm cramps or spasms | 0
+shoulder swelling | 46
+tongue lesions | 676
+leg cramps or spasms | 1188
+abnormal appearing tongue | 0
+ache all over | 5807
+lower body pain | 6571
+problems during pregnancy | 3468
+spotting or bleeding during pregnancy | 2355
+cramps and spasms | 4780
+upper abdominal pain | 5510
+stomach bloating | 1555
+changes in stool appearance | 1938
+unusual color or odor to urine | 863
+kidney mass | 471
+swollen abdomen | 448
+symptoms of prostate | 1280
+leg stiffness or tightness | 759
+difficulty breathing | 7084
+rib pain | 1772
+joint pain | 3761
+muscle stiffness or tightness | 54
+pallor | 0
+hand or finger lump or mass | 832
+chills | 5292
+groin pain | 1926
+fatigue | 4051
+abdominal distention | 90
+regurgitation.1 | 3128
+symptoms of the kidneys | 1142
+melena | 1732
+flushing | 63
+coughing up sputum | 2400
+seizures | 2747
+delusions or hallucinations | 5589
+shoulder cramps or spasms | 0
+joint stiffness or tightness | 0
+pain or soreness of breast | 342
+excessive urination at night | 1397
+bleeding from eye | 485
+rectal bleeding | 3587
+constipation | 2928
+temper problems | 5442
+coryza | 7077
+wrist weakness | 0
+eye strain | 0
+hemoptysis | 1698
+lymphedema | 1849
+skin on leg or foot looks infected | 832
+allergic reaction | 4920
+congestion in chest | 1274
+muscle swelling | 47
+pus in urine | 0
+abnormal size or shape of ear | 0
+low back weakness | 0
+sleepiness | 2282
+apnea | 1224
+abnormal breathing sounds | 2157
+excessive growth | 0
+elbow cramps or spasms | 0
+feeling hot and cold | 0
+blood clots during menstrual periods | 2532
+absence of menstruation | 245
+pulling at ears | 3081
+gum pain | 1851
+redness in ear | 2431
+fluid retention | 3381
+flu-like syndrome | 1002
+sinus congestion | 1872
+painful sinuses | 1941
+fears and phobias | 3615
+recent pregnancy | 543
+uterine contractions | 1235
+burning chest pain | 560
+back cramps or spasms | 986
+stiffness all over | 628
+muscle cramps, contractures, or spasms | 575
+low back cramps or spasms | 38
+back mass or lump | 1220
+nosebleed | 1146
+long menstrual periods | 1851
+heavy menstrual flow | 3038
+unpredictable menstruation | 1625
+painful menstruation | 1680
+infertility | 902
+frequent menstruation | 848
+sweating | 3202
+mass on eyelid | 959
+swollen eye | 4039
+eyelid swelling | 1322
+eyelid lesion or rash | 449
+unwanted hair | 0
+symptoms of bladder | 2324
+irregular appearing nails | 1537
+itching of skin | 8106
+hurts to breath | 2191
+nailbiting | 0
+skin dryness, peeling, scaliness, or roughness | 6268
+skin on arm or hand looks infected | 368
+skin irritation | 4198
+itchy scalp | 1489
+hip swelling | 0
+incontinence of stool | 0
+foot or toe cramps or spasms | 0
+warts | 2448
+bumps on penis | 135
+too little hair | 918
+foot or toe lump or mass | 0
+skin rash | 9534
+mass or swelling around the anus | 409
+low back swelling | 0
+ankle swelling | 1771
+hip lump or mass | 0
+drainage in throat | 33
+dry or flaky scalp | 416
+premenstrual tension or irritability | 0
+feeling hot | 0
+feet turned in | 0
+foot or toe stiffness or tightness | 173
+pelvic pressure | 0
+elbow swelling | 1814
+elbow stiffness or tightness | 0
+early or late onset of menopause | 142
+mass on ear | 0
+bleeding from ear | 531
+hand or finger weakness | 684
+low self-esteem | 2277
+throat irritation | 0
+itching of the anus | 799
+swollen or red tonsils | 554
+irregular belly button | 149
+swollen tongue | 0
+lip sore | 42
+vulvar sore | 38
+hip stiffness or tightness | 612
+mouth pain | 1853
+arm weakness | 1413
+leg lump or mass | 53
+disturbance of smell or taste | 0
+discharge in stools | 0
+penis pain | 286
+loss of sex drive | 482
+obsessions and compulsions | 1445
+antisocial behavior | 1530
+neck cramps or spasms | 80
+pupils unequal | 0
+poor circulation | 52
+thirst | 0
+sleepwalking | 0
+skin oiliness | 0
+sneezing | 1086
+bladder mass | 34
+knee cramps or spasms | 0
+premature ejaculation | 47
+leg weakness | 2048
+posture problems | 0
+bleeding in mouth | 0
+tongue bleeding | 0
+change in skin mole size or color | 0
+penis redness | 148
+penile discharge | 150
+shoulder lump or mass | 265
+polyuria | 0
+cloudy eye | 391
+hysterical behavior | 1084
+arm lump or mass | 668
+nightmares | 315
+bleeding gums | 728
+pain in gums | 1524
+bedwetting | 80
+diaper rash | 726
+lump or mass of breast | 199
+vaginal bleeding after menopause | 0
+infrequent menstruation | 0
+mass on vulva | 0
+jaw pain | 0
+itching of scrotum | 0
+postpartum problems of the breast | 155
+eyelid retracted | 0
+hesitancy | 679
+elbow lump or mass | 0
+muscle weakness | 27
+throat redness | 149
+joint swelling | 256
+tongue pain | 0
+redness in or around nose | 148
+wrinkles on skin | 133
+foot or toe weakness | 70
+hand or finger cramps or spasms | 0
+back stiffness or tightness | 410
+wrist lump or mass | 269
+skin pain | 0
+low back stiffness or tightness | 0
+low urine output | 805
+skin on head or neck looks infected | 0
+stuttering or stammering | 0
+problems with orgasm | 0
+nose deformity | 0
+lump over jaw | 0
+sore in nose | 253
+hip weakness | 0
+back swelling | 0
+ankle stiffness or tightness | 0
+ankle weakness | 0
+neck weakness | 0
+
+Audit-time SHA-256 hashes
+data/original_dataset/raw_disease_symptom_dataset.csv 8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320
+data/cleaned_dataset/cleaned_disease_symptom_dataset.csv 9c24af222f2a52361697064219d70fbeb522a71b68ee877cdbb6ba04b647699a
+symptom_list.txt 240ba424cfaa474c1ca5d91fa9f9c9bdcab4d83fa1fe25044bab2d81f645d37b
+models/disease_prediction_model.pkl 5c3f280b165aaa04bdc6fb2b9a14c50aa8d54aa5c3836c2536bc2605266948cc
+models/label_encoder.pkl 60ede7a1509d7c45680a5fb809dc25f4148b50fffe5f8fc07a130b27068c5dcd
+models/train_test_split_meta.json f9ae9c6966391e01ef76f7fc696b050f7ac5f917efa7bcc66adb02a049e5d4d3
+
+Reviewed scripts: src/preprocess.py, src/train_model.py, src/evaluate_model.py, src/evaluate_model_current.py, src/check_dataset.py, src/check_model_alignment.py, src/check_predictions.py, src/predict.py; models/train_test_split_meta.json; models/evaluation_results.json; evaluation_results_current.json.

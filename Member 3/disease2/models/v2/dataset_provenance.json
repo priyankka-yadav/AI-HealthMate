@@ -1,0 +1,25 @@
+{
+  "version": "v2-experimental",
+  "project_scope": "Member 3/disease2 detailed/uncommon disease prediction",
+  "raw_dataset": {
+    "path": "data/original_dataset/raw_disease_symptom_dataset.csv",
+    "sha256": "8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320",
+    "rows": 246945,
+    "disease_labels_before_cleaning": 773,
+    "symptom_features": 377
+  },
+  "training_dataset": {
+    "path": "data/cleaned_dataset/cleaned_disease_symptom_dataset.csv",
+    "sha256": "9c24af222f2a52361697064219d70fbeb522a71b68ee877cdbb6ba04b647699a",
+    "rows": 184454,
+    "disease_labels": 413,
+    "symptom_features": 377,
+    "feature_order_path": "models/v2/symptom_list.txt"
+  },
+  "row_level_provenance": "Not supplied. No per-record source identifiers, patient identifiers, or acquisition method are available, so the source is not represented as a verified independent real-patient cohort.",
+  "records_added": 0,
+  "external_sources_added": [],
+  "external_source_decision": "The Hugging Face consolidation and its constituents were audited, but no candidate was ingested because data formats, source-level licensing, duplicate independence, and/or record provenance were insufficiently established. See external_dataset_audit_v1.md.",
+  "original_data_preserved": true,
+  "original_model_artifacts_preserved": true
+}

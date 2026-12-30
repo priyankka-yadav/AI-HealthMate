@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
-
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 import {
   HeartPulse,
   Home,
@@ -21,73 +21,25 @@ import {
 import "./Sidebar.css";
 
 function Sidebar() {
+  const { language, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { isAuthenticated, logout } = useAuth();
 
   const menu = [
-    {
-      name: "Home",
-      path: "/",
-      icon: Home,
-    },
-    {
-      name: "Dashboard",
-      path: "/dashboard",
-      icon: LayoutDashboard,
-    },
-    {
-      name: "Health Profile",
-      path: "/health-profile",
-      icon: HeartPulse,
-    },
-    {
-      name: "Disease Prediction",
-      path: "/disease-prediction",
-      icon: Brain,
-    },
-    {
-      name: "Medicine Assistant",
-      path: "/medicines",
-      icon: Pill,
-    },
-    {
-      name: "Report Analyzer",
-      path: "/report-analyzer",
-      icon: FileText,
-    },
-    {
-      name: "Healthcare Services",
-      path: "/healthcare-services",
-      icon: Hospital,
-    },
-    {
-      name: "Blood Support",
-      path: "/blood-support",
-      icon: Droplets,
-    },
-    {
-      name: "My Health",
-      path: "/my-health",
-      icon: HeartPulse,
-    },
-    
-    {
-      name: "Medical Vault",
-      path: "/medical-vault",
-      icon: Vault,
-    },
-    {
-      name: "Profile",
-      path: "/profile",
-      icon: User,
-    },
-    {
-      name: "About",
-      path: "/about",
-      icon: Info,
-    },
+      { name: "home", path: "/", icon: Home },
+      { name: "dashboard", path: "/dashboard", icon: LayoutDashboard },
+      { name: "healthProfile", path: "/health-profile", icon: HeartPulse },
+      { name: "diseasePrediction", path: "/disease-prediction", icon: Brain },
+      { name: "medicineAssistant", path: "/medicines", icon: Pill },
+      { name: "reportAnalyzer", path: "/report-analyzer", icon: FileText },
+      { name: "healthcareServices", path: "/healthcare-services", icon: Hospital },
+      { name: "bloodSupport", path: "/blood-support", icon: Droplets },
+      { name: "myHealth", path: "/my-health", icon: HeartPulse },
+      { name: "medicalVault", path: "/medical-vault", icon: Vault },
+      { name: "profile", path: "/profile", icon: User },
+      { name: "about", path: "/about", icon: Info },
   ];
 
   const handleNavigate = () => {
@@ -136,7 +88,7 @@ function Sidebar() {
 
             <div>
               <strong>AI HealthMate</strong>
-              <span>Smart Healthcare</span>
+              <span>{t("smartHealthcare")}</span>
             </div>
           </div>
 
@@ -152,8 +104,23 @@ function Sidebar() {
 
         <div className="sidebar-content">
           <p className="sidebar-title">
-            HEALTHCARE
+              {t("healthcare")}
           </p>
+        <div className="sidebar-language">
+          <label htmlFor="language-select">
+            {t("language")}
+          </label>
+
+          <select
+            id="language-select"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+          >
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="hinglish">Hinglish</option>
+          </select>
+        </div>
 
           <nav className="sidebar-nav">
             {menu.map((item) => {
@@ -173,7 +140,7 @@ function Sidebar() {
                 >
                   <Icon size={18} />
 
-                  <span>{item.name}</span>
+                  <span>{t(item.name)}</span>
                 </Link>
               );
             })}
@@ -186,7 +153,7 @@ function Sidebar() {
           {isAuthenticated && (
             <button className="sidebar-logout" onClick={handleLogout}>
               <LogOut size={17} />
-              <span>Log Out</span>
+              <span>{t("logout")}</span>x
             </button>
           )}
 
@@ -194,13 +161,8 @@ function Sidebar() {
             <HeartPulse size={18} />
 
             <div>
-              <strong>Health Information</strong>
-
-              <p>
-                AI-assisted information is for educational
-                purposes and does not replace professional
-                medical advice.
-              </p>
+              <strong>{t("healthInformation")}</strong>
+              <p>{t("AI-assisted information is for educational purposes and does not replace professional medical advice.")}</p>
             </div>
           </div>
         </div>

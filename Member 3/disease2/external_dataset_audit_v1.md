@@ -1,0 +1,41 @@
+# External dataset audit — Phase 2
+
+Generated 2026-11-13. Scope: detailed/uncommon disease prediction in `Member 3/disease2`.
+
+## Decision
+
+No external candidate reviewed here is accepted into the new training dataset or as a reliable independent clinical test set. The candidates are mostly prose symptom descriptions, symptom-category labels, copied or transformed datasets, or lack record-level provenance and license clarity. The suggested Hugging Face consolidation is a bundle of eight distinct sources, not eight independent patient datasets. It repeats the local dataset as its largest split.
+
+The consolidation card reports 267,614 rows across its eight splits and declares Apache-2.0. That aggregate declaration does not establish upstream reuse rights for each constituent source. Its split counts sum exactly to its reported total, but component sources retain their own provenance and potential license conditions.
+
+## Constituent sources in `kamruzzaman-asif/Diseases_Dataset`
+
+| Split / upstream source | Rows reported | Disease / symptom schema | Collection and quality observations | License / suitability |
+|---|---:|---|---|---|
+| `dhivyeshrk` — [Disease-Symptom-Extensive-Clean](https://huggingface.co/datasets/dhivyeshrk/Disease-Symptom-Extensive-Clean) | 246,945 | 773 diseases, 377 binary symptom columns | Same schema and row count as this project's raw file. Not additional independent data. Local copy has 57,298 exact duplicate rows and extensive identical-pattern label conflicts. Collection method and patient-level provenance are not documented in the local files. | HF card displays MIT. Suitable only as the already-audited source, not an external test set. |
+| `QuyenAnh` — [Diseases_Symptoms](https://huggingface.co/datasets/QuyenAnhDE/Diseases_Symptoms) | 400 | `Code`, `Name`, prose `Symptoms`, `Treatments`; fixed unique disease/symptom counts not reported | Dataset card says content was sourced from medical websites found through Google; examples are narrative disease summaries, not patient case records. Repeated disease names and related-condition variants appear in the preview. Exact and cross-source duplicates were not measured. | No upstream license shown on the source page; aggregate Apache-2.0 is not sufficient evidence of upstream rights. Not used. |
+| `ventis` — [symptom_text_to_disease_mk2](https://huggingface.co/datasets/venetis/symptom_text_to_disease_mk2) | 6,661 | Text `phrase` and `prompt` plus audio-quality, file, speaker and writer metadata; the prompt field has 25 values | The preview labels symptom/complaint categories such as “Heart hurts,” “Hair falling out,” and “Back pain,” rather than disease diagnoses. It includes speech/audio metadata. It is not a disease-class dataset. | No license shown. Excluded from disease training and evaluation. |
+| `celikmus` — [dux-tecblic/symptom-disease-dataset](https://huggingface.co/datasets/dux-tecblic/symptom-disease-dataset) | 1,058 | Same upstream repository as the following row; text plus integer labels; exact distinct disease count not enumerated in the card | Not an independent source from `duxTecblic`. | Upstream license/provenance unclear; do not count as independent records. |
+| `duxTecblic` — same [dux-tecblic repository](https://huggingface.co/datasets/dux-tecblic/symptom-disease-dataset) | 5,634 | Text plus integer labels; the viewer displays label values up to 1,080, but exact class cardinality was not established from the card | Mixed schema: tokenized symptom lists, disease/symptom prose, and patient-like first-person narratives. The preview contains repeated text and near-repeated examples. The repository page reports 7,043 rows across its own splits, which does not match the aggregate's 1,058 + 5,634 rows; versions/splits need record-level reconciliation before use. | Repository README is empty and no license is displayed. Excluded pending provenance, licensing and duplicate audit. |
+| `IndianServers` — [diseasessymptoms](https://huggingface.co/datasets/IndianServers/diseasessymptoms) | 796 | One `data` text field containing serialized symptom names and numeric counts; no disease target field; unique symptom count not stated | Rows look like symptom-frequency summaries, not individual labeled cases. No collection method or disease labels are documented. Possible derivation from the same 377-feature dataset is not ruled out. | HF source card displays Apache-2.0. Not suitable for supervised disease prediction or external evaluation. |
+| `itachi9604` — Kaggle [Disease Symptom Prediction](https://www.kaggle.com/datasets/itachi9604/disease-symptom-description-dataset) | 4,920 | Published study reports 41 disease labels and 95 related symptoms; mirrors and descriptions differ on symptom-column counts (some show 131/132) | A different structured symptom dataset and a possible external subset benchmark after its actual files, duplicate signatures, class overlap and symptom mapping are audited. No patient IDs or record-generation method were verified here; published performance on a random split is not evidence of clinical independence. | Kaggle page was not readable for license metadata in this inspection; the aggregate's Apache-2.0 tag does not establish the Kaggle source license. Not downloaded or used. |
+| `symptom2disease` — Kaggle [Symptom2Disease](https://www.kaggle.com/datasets/niyarrbarman/symptom2disease) | 1,200 | 24 disease labels, 50 free-text symptom descriptions per disease; no fixed symptom vocabulary | Text classification corpus, not a structured 377-feature case dataset. Data-generation/collection provenance and duplicate text rates were not confirmed. | Kaggle source license not verified. Aggregate Apache-2.0 declaration is insufficient on its own. Not downloaded or used. |
+
+The upstream summary and split counts are documented in the [consolidation card](https://huggingface.co/datasets/kamruzzaman-asif/Diseases_Dataset). The source card declares Apache-2.0 for that repository, while the constituent cards do not all declare the same license or any license.
+
+## Other research dataset considered
+
+The published paper [Identifying diseases symptoms and general rules](https://pmc.ncbi.nlm.nih.gov/articles/PMC11297332/) describes a Kaggle dataset with 3,490 records, over 100 disease classes, four binary symptoms (fever, cough, fatigue, breathing difficulty), and age, gender, blood pressure and cholesterol variables. Its 10-column schema differs substantially from the 377-symptom project model. The paper calls it real-world, but the underlying Kaggle collection method, license and patient-level independence could not be verified from the paper. It may be investigated as a narrow external check after review; it cannot support adding 100+ classes or a full-coverage 413-class test.
+
+The [published study using the 4,920-row Kaggle dataset](https://www.mdpi.com/2073-431X/13/9/233) describes 41 disease classes and a separate symptom severity file, but it does not resolve the upstream license or record-level independence issues.
+
+## Duplicate and overlap controls
+
+- The 246,945-row `dhivyeshrk` split is the same source/schema and row count as the local raw dataset; adding it would duplicate the base source, not expand independent coverage.
+- `celikmus` and `duxTecblic` both point to the same Dux source repository. They must be treated as potentially overlapping until record-level comparison proves otherwise.
+- The other components have different formats; no defensible exact or near-duplicate cross-source comparison was possible without obtaining and auditing each licensed source file. No such download or merge occurred.
+- None of these sources supplies a verified patient/group ID suitable for preventing patient overlap across splits.
+
+## Phase 2 outcome
+
+No records were downloaded, merged, standardized or copied into project folders. No new disease labels are approved by this audit. The suitable next path is to continue controlled experiments on the existing 413-label dataset with exact symptom-pattern groups kept intact across splits, clearly labeling the source as provenance-limited. Any use of external candidates should follow license verification and record-level duplicate/source audits first.

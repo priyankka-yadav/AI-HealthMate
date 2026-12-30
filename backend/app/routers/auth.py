@@ -2,7 +2,6 @@ import os
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
-from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import jwt
@@ -22,8 +21,6 @@ from app.schemas.auth import (
 )
 
 
-load_dotenv()
-
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
@@ -31,6 +28,8 @@ if not JWT_SECRET_KEY or JWT_SECRET_KEY == "development-secret-key":
     raise RuntimeError(
         "JWT_SECRET_KEY must be configured and cannot use the development fallback."
     )
+if len(JWT_SECRET_KEY.encode("utf-8")) < 32:
+    raise RuntimeError("JWT_SECRET_KEY must contain at least 32 bytes.")
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60

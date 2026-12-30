@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+
 import {
   HeartPulse,
   Mail,
@@ -9,13 +11,17 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext.jsx";
+import { useLanguage } from "../i18n/LanguageContext.jsx";
 
 import "./Auth.css";
 
 function Auth() {
+  const { t } = useLanguage();
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -32,35 +38,32 @@ function Auth() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const redirectTo = location.state?.from || "/profile";
+  const redirectTo = location.state?.from || "/dashboard";
 
-  // ================================
   // FORM SUBMIT
-  // ================================
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setError("");
 
-    // SIGN UP VALIDATION
     if (mode === "signup" && !name.trim()) {
-      setError("Please enter your full name.");
+      setError(t("pleaseEnterName"));
       return;
     }
 
     if (!email.trim()) {
-      setError("Please enter your email address.");
+      setError(t("pleaseEnterEmail"));
       return;
     }
 
     if (!password.trim()) {
-      setError("Please enter your password.");
+      setError(t("pleaseEnterPassword"));
       return;
     }
 
     if (password.length < 6) {
-      setError("Password must contain at least 6 characters.");
+      setError(t("passwordLengthError"));
       return;
     }
 
@@ -74,17 +77,16 @@ function Auth() {
       }
 
       navigate(redirectTo, { replace: true });
+
     } catch (requestError) {
-      setError(requestError.message || "Unable to sign in. Please try again.");
+      setError(requestError.message || t("authGenericError"));
+
     } finally {
       setSubmitting(false);
     }
   };
 
-
-  // ================================
   // SWITCH SIGN IN / SIGN UP
-  // ================================
 
   const switchMode = () => {
     setError("");
@@ -96,22 +98,16 @@ function Auth() {
     setShowPassword(false);
 
     setMode(
-      mode === "signin"
-        ? "signup"
-        : "signin"
+      mode === "signin" ? "signup" : "signin"
     );
   };
-
 
   return (
     <div className="auth-page">
 
       <div className="auth-card">
 
-
-        {/* ==================================
-            LEFT BRAND SECTION
-        ================================== */}
+        {/* LEFT BRAND SECTION */}
 
         <div className="auth-brand-section">
 
@@ -121,34 +117,24 @@ function Auth() {
               <HeartPulse size={34} />
             </div>
 
-            <h1>
-              AI HealthMate
-            </h1>
+            <h1>AI HealthMate</h1>
 
-            <p>
-              Smart Healthcare
-            </p>
-
+            <p>{t("smartHealthcare")}</p>
 
             <div className="auth-brand-heart">
 
               <HeartPulse size={18} />
 
               <span>
-                Your health,
-                <br />
-                organized.
+                {t("yourHealth")}
               </span>
 
             </div>
 
-
             <div className="auth-brand-description">
 
               <p>
-                Manage your health information,
-                medical reports and healthcare
-                tools from one simple platform.
+                {t("brandDescription")}
               </p>
 
             </div>
@@ -157,53 +143,37 @@ function Auth() {
 
         </div>
 
-
-        {/* ==================================
-            RIGHT FORM SECTION
-        ================================== */}
+        {/* RIGHT FORM SECTION */}
 
         <div className="auth-form-section">
-
 
           {/* HEADING */}
 
           <div className="auth-heading">
 
             <div className="auth-small-title">
-
               {mode === "signin"
-                ? "WELCOME BACK"
-                : "GET STARTED"}
-
+                ? t("authWelcome")
+                : t("authGetStarted")}
             </div>
 
-
             <h2>
-
               {mode === "signin"
-                ? "Sign in to your account"
-                : "Create your account"}
-
+                ? t("authSignInHeading")
+                : t("authSignUpHeading")}
             </h2>
 
-
             <p>
-
               {mode === "signin"
-                ? "Access your personal healthcare dashboard."
-                : "Create your AI HealthMate healthcare account."}
-
+                ? t("authSignInDescription")
+                : t("authSignUpDescription")}
             </p>
 
           </div>
 
-
-          {/* ==================================
-              FORM
-          ================================== */}
+          {/* FORM */}
 
           <form onSubmit={handleSubmit}>
-
 
             {/* NAME */}
 
@@ -211,9 +181,7 @@ function Auth() {
 
               <div className="auth-field">
 
-                <label>
-                  Full Name
-                </label>
+                <label>{t("fullName")}</label>
 
                 <div className="auth-input">
 
@@ -221,11 +189,9 @@ function Auth() {
 
                   <input
                     type="text"
-                    placeholder="Enter your full name"
+                    placeholder={t("enterFullName")}
                     value={name}
-                    onChange={(e) =>
-                      setName(e.target.value)
-                    }
+                    onChange={(e) => setName(e.target.value)}
                   />
 
                 </div>
@@ -234,14 +200,11 @@ function Auth() {
 
             )}
 
-
             {/* EMAIL */}
 
             <div className="auth-field">
 
-              <label>
-                Email Address
-              </label>
+              <label>{t("emailAddress")}</label>
 
               <div className="auth-input">
 
@@ -249,52 +212,36 @@ function Auth() {
 
                 <input
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder={t("enterEmail")}
                   value={email}
-                  onChange={(e) =>
-                    setEmail(e.target.value)
-                  }
+                  onChange={(e) => setEmail(e.target.value)}
                 />
 
               </div>
 
             </div>
 
-
             {/* PASSWORD */}
 
             <div className="auth-field">
 
-              <label>
-                Password
-              </label>
+              <label>{t("password")}</label>
 
               <div className="auth-input">
 
                 <Lock size={17} />
 
                 <input
-                  type={
-                    showPassword
-                      ? "text"
-                      : "password"
-                  }
-                  placeholder="Enter your password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder={t("enterPassword")}
                   value={password}
-                  onChange={(e) =>
-                    setPassword(e.target.value)
-                  }
+                  onChange={(e) => setPassword(e.target.value)}
                 />
-
 
                 <button
                   type="button"
                   className="auth-eye"
-                  onClick={() =>
-                    setShowPassword(
-                      !showPassword
-                    )
-                  }
+                  onClick={() => setShowPassword(!showPassword)}
                   aria-label="Toggle password visibility"
                 >
 
@@ -310,33 +257,25 @@ function Auth() {
 
             </div>
 
-
             {/* PASSWORD INFO */}
 
             {mode === "signup" && (
 
               <div className="auth-password-info">
-
-                Password must contain at least
-                6 characters.
-
+                {t("passwordInfo")}
               </div>
 
             )}
-
 
             {/* ERROR */}
 
-          {(error || authError) && (
+            {(error || authError) && (
 
               <div className="auth-error">
-
-              {error || authError}
-
+                {error || authError}
               </div>
 
             )}
-
 
             {/* SUBMIT BUTTON */}
 
@@ -347,11 +286,9 @@ function Auth() {
             >
 
               <span>
-
                 {mode === "signin"
-                  ? (submitting ? "Signing In..." : "Sign In")
-                  : (submitting ? "Creating Account..." : "Create Account")}
-
+                  ? (submitting ? t("signingIn") : t("signIn"))
+                  : (submitting ? t("creatingAccount") : t("createAccount"))}
               </span>
 
               <ArrowRight size={16} />
@@ -360,78 +297,58 @@ function Auth() {
 
           </form>
 
-
-          {/* ==================================
-              SWITCH
-          ================================== */}
+          {/* SWITCH SIGN IN / SIGN UP */}
 
           <div className="auth-switch">
 
             <span>
-
               {mode === "signin"
-                ? "Don't have an account?"
-                : "Already have an account?"}
-
+                ? t("noAccount")
+                : t("alreadyAccount")}
             </span>
-
 
             <button
               type="button"
               onClick={switchMode}
             >
-
               {mode === "signin"
-                ? "Sign Up"
-                : "Sign In"}
-
+                ? t("signUp")
+                : t("signIn")}
             </button>
 
           </div>
 
-
-          {/* ==================================
-              SECURITY
-          ================================== */}
+          {/* SECURITY */}
 
           <div className="auth-security">
 
             <div className="auth-security-icon">
-
               <ShieldCheck size={16} />
-
             </div>
 
             <div>
 
               <strong>
-                HealthMate Security
+                {t("healthmateSecurity")}
               </strong>
 
               <span>
-                Your healthcare experience is designed
-                with privacy and responsible use in mind.
+                {t("securityMessage")}
               </span>
 
             </div>
 
           </div>
 
-
-          {/* ==================================
-              BACK HOME
-          ================================== */}
+          {/* BACK HOME */}
 
           <button
             type="button"
             className="auth-home"
             onClick={() => navigate("/")}
           >
-
-            ← Back to Home
-
+            {t("backHome")}
           </button>
-
 
         </div>
 

@@ -1,0 +1,86 @@
+{
+  "model_type": "OneVsRest Logistic Regression",
+  "classes": 413,
+  "features": 377,
+  "artifact": "disease_prediction_model.pkl",
+  "label_encoder": "label_encoder.pkl",
+  "feature_list": "symptom_list.txt",
+  "split": {
+    "strategy": "StratifiedGroupKFold outer 5-fold test; grouped inner 8-fold validation",
+    "random_state_outer": 42,
+    "random_state_inner": 43,
+    "train_samples": 129117,
+    "validation_samples": 18446,
+    "test_samples": 36891,
+    "train_groups": 116223,
+    "validation_groups": 16605,
+    "test_groups": 33205,
+    "group_overlap": false,
+    "classes_per_split": {
+      "train": 413,
+      "validation": 413,
+      "test": 413
+    }
+  },
+  "training_config": {
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "class_weight": "balanced",
+    "C": 1.0,
+    "random_state": 42
+  },
+  "validation_metrics": {
+    "accuracy_top1": 0.8444107123495609,
+    "balanced_accuracy": 0.8672249214849164,
+    "top3_accuracy": 0.9561964653583432,
+    "top5_accuracy": 0.9795619646535835,
+    "precision": {
+      "macro": 0.8202933858134521,
+      "micro": 0.8444107123495609,
+      "weighted": 0.8657828543327875
+    },
+    "recall": {
+      "macro": 0.8672249214849164,
+      "micro": 0.8444107123495609,
+      "weighted": 0.8444107123495609
+    },
+    "f1": {
+      "macro": 0.8311560558923464,
+      "micro": 0.8444107123495609,
+      "weighted": 0.8468229581937458
+    },
+    "mcc": 0.8438940316641838,
+    "cohen_kappa": 0.8438378351927494,
+    "hamming_loss": 0.1555892876504391,
+    "correct": 15576,
+    "incorrect": 2870
+  },
+  "test_metrics": {
+    "accuracy_top1": 0.8440269984549077,
+    "balanced_accuracy": 0.8695730318793985,
+    "top3_accuracy": 0.9560326366864547,
+    "top5_accuracy": 0.9796969450543493,
+    "precision": {
+      "macro": 0.8177000877584342,
+      "micro": 0.8440269984549077,
+      "weighted": 0.8636406751996949
+    },
+    "recall": {
+      "macro": 0.8695730318793985,
+      "micro": 0.8440269984549077,
+      "weighted": 0.8440269984549077
+    },
+    "f1": {
+      "macro": 0.8328569517577709,
+      "micro": 0.8440269984549077,
+      "weighted": 0.8460694145991079
+    },
+    "mcc": 0.843509159689926,
+    "cohen_kappa": 0.8434537924776636,
+    "hamming_loss": 0.1559730015450923,
+    "correct": 31137,
+    "incorrect": 5754
+  },
+  "test_scores_are_calibrated": false,
+  "active_model_replaced": false
+}

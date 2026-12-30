@@ -1,3 +1,4 @@
+import os
 from threading import Lock
 
 
@@ -13,8 +14,11 @@ def _get_reader():
             if _reader is None:
                 import easyocr
 
-                # EasyOCR loads cached weights or downloads them on first image use.
-                _reader = easyocr.Reader(["en"])
+                # Production images can bake weights into a known directory;
+                # local development keeps EasyOCR's standard cache behavior.
+                model_dir = os.getenv("EASYOCR_MODEL_DIR")
+                reader_options = {"model_storage_directory": model_dir} if model_dir else {}
+                _reader = easyocr.Reader(["en"], **reader_options)
     return _reader
 
 

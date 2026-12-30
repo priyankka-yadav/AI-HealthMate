@@ -1,0 +1,137 @@
+DISEASE PREDICTION V2 — GROUPED EVALUATION
+============================================================
+Generated: 2026-11-13T12:11:00.057216+05:30
+Model: One-vs-Rest Logistic Regression; 413 classes; 377 symptoms.
+Grouped train/validation/test samples: 129117/18446/36891; all exact symptom vectors are split-group isolated.
+Fit time: 275.4s; compressed model: 513,652 bytes; test scoring: 11.5s.
+
+VALIDATION METRICS
+{
+  "accuracy_top1": 0.8444107123495609,
+  "balanced_accuracy": 0.8672249214849164,
+  "top3_accuracy": 0.9561964653583432,
+  "top5_accuracy": 0.9795619646535835,
+  "precision": {
+    "macro": 0.8202933858134521,
+    "micro": 0.8444107123495609,
+    "weighted": 0.8657828543327875
+  },
+  "recall": {
+    "macro": 0.8672249214849164,
+    "micro": 0.8444107123495609,
+    "weighted": 0.8444107123495609
+  },
+  "f1": {
+    "macro": 0.8311560558923464,
+    "micro": 0.8444107123495609,
+    "weighted": 0.8468229581937458
+  },
+  "mcc": 0.8438940316641838,
+  "cohen_kappa": 0.8438378351927494,
+  "hamming_loss": 0.1555892876504391,
+  "correct": 15576,
+  "incorrect": 2870
+}
+
+UNTOUCHED GROUPED TEST METRICS
+{
+  "accuracy_top1": 0.8440269984549077,
+  "balanced_accuracy": 0.8695730318793985,
+  "top3_accuracy": 0.9560326366864547,
+  "top5_accuracy": 0.9796969450543493,
+  "precision": {
+    "macro": 0.8177000877584342,
+    "micro": 0.8440269984549077,
+    "weighted": 0.8636406751996949
+  },
+  "recall": {
+    "macro": 0.8695730318793985,
+    "micro": 0.8440269984549077,
+    "weighted": 0.8440269984549077
+  },
+  "f1": {
+    "macro": 0.8328569517577709,
+    "micro": 0.8440269984549077,
+    "weighted": 0.8460694145991079
+  },
+  "mcc": 0.843509159689926,
+  "cohen_kappa": 0.8434537924776636,
+  "hamming_loss": 0.1559730015450923,
+  "correct": 31137,
+  "incorrect": 5754
+}
+
+Accuracy 95% CI (group bootstrap): [0.8391323779511317, 0.849125073961367]
+Macro F1 95% CI (group bootstrap): [0.8268938043120937, 0.8390856080512363]
+Correct/incorrect: 31137/5754; test classes represented: 413
+
+TOP CONFUSED DISEASE PAIRS
+infectious gastroenteritis ↔ noninfectious gastroenteritis: 102 (56/46)
+kidney stone ↔ pyelonephritis: 55 (23/32)
+acute bronchitis ↔ chronic obstructive pulmonary disease (copd): 50 (50/0)
+cholecystitis ↔ gallstone: 48 (48/0)
+psychotic disorder ↔ schizophrenia: 42 (22/20)
+seborrheic keratosis ↔ skin pigmentation disorder: 40 (22/18)
+personality disorder ↔ schizophrenia: 39 (7/32)
+conjunctivitis ↔ conjunctivitis due to virus: 38 (6/32)
+degenerative disc disease ↔ spinal stenosis: 36 (0/36)
+gum disease ↔ tooth disorder: 36 (33/3)
+
+MOST MISCLASSIFIED DISEASES
+skin polyp: 127 errors / support 162 / recall 0.2160 / F1 0.3211
+skin pigmentation disorder: 103 errors / support 161 / recall 0.3602 / F1 0.4328
+dry eye of unknown cause: 99 errors / support 157 / recall 0.3694 / F1 0.5297
+spinal stenosis: 92 errors / support 241 / recall 0.6183 / F1 0.7525
+psychotic disorder: 91 errors / support 161 / recall 0.4348 / F1 0.5385
+acute bronchitis: 88 errors / support 242 / recall 0.6364 / F1 0.7549
+infectious gastroenteritis: 87 errors / support 243 / recall 0.6420 / F1 0.7011
+schizophrenia: 87 errors / support 162 / recall 0.4630 / F1 0.5618
+spondylosis: 87 errors / support 244 / recall 0.6434 / F1 0.7772
+marijuana abuse: 85 errors / support 242 / recall 0.6488 / F1 0.7772
+
+LOWEST RECALL
+skin polyp: recall 0.2160, F1 0.3211, support 162
+skin pigmentation disorder: recall 0.3602, F1 0.4328, support 161
+dry eye of unknown cause: recall 0.3694, F1 0.5297, support 157
+corneal disorder: recall 0.4095, F1 0.4859, support 105
+psychotic disorder: recall 0.4348, F1 0.5385, support 161
+schizophrenia: recall 0.4630, F1 0.5618, support 162
+post-traumatic stress disorder (ptsd): recall 0.4646, F1 0.4089, support 99
+seborrheic keratosis: recall 0.4650, F1 0.4916, support 157
+acute glaucoma: recall 0.5172, F1 0.4286, support 29
+pyelonephritis: recall 0.5188, F1 0.6125, support 160
+
+LOWEST F1
+skin polyp: F1 0.3211, recall 0.2160, support 162
+scar: F1 0.3488, recall 0.8333, support 18
+post-traumatic stress disorder (ptsd): F1 0.4089, recall 0.4646, support 99
+retinal detachment: F1 0.4130, recall 0.6129, support 31
+acute glaucoma: F1 0.4286, recall 0.5172, support 29
+skin pigmentation disorder: F1 0.4328, recall 0.3602, support 161
+skin disorder: F1 0.4462, recall 0.5385, support 104
+vitreous degeneration: F1 0.4500, recall 0.5294, support 34
+astigmatism: F1 0.4565, recall 0.6774, support 31
+corneal disorder: F1 0.4859, recall 0.4095, support 105
+
+ALGORITHM COMPARISON STATUS (partial sweep; validation only)
+Model | Status | Validation Top-1 | Validation macro F1
+OvR Logistic Regression | completed | 0.8444107123495609 | 0.8311560558923464 — full validation metrics in grouped_logistic_evaluation.json
+XGBoost multiclass | completed | 0.8347 | 0.8289 — 30 iterations; other validation metrics were not emitted before the interrupted comparison run
+Random Forest | failed | — | — — MemoryError allocating 433,061,888 bytes.
+Extra Trees | failed | — | — — MemoryError allocating 433,061,888 bytes.
+CatBoost | interrupted | — | — — 40-iteration multiclass fit exceeded practical runtime (>10 minutes); no metric recorded.
+LightGBM | not run | — | — — Not reached after CatBoost runtime limit.
+RBF SVM | not run | — | — — 413-class one-vs-one training at this data scale was judged computationally infeasible.
+
+LIMITATIONS
+The grouped test is untouched and used only for this Logistic Regression candidate. The wider algorithm comparison was incomplete because Random Forest/Extra Trees failed with memory errors, CatBoost exceeded practical runtime, and LightGBM/SVM were not completed. XGBoost validation was lower on the two emitted metrics but it was not fully benchmarked. No external dataset was admitted due unresolved provenance/license/format/overlap concerns. Do not claim a 95% result or general clinical accuracy from this source.
+
+
+RESOURCE-BOUNDED EXPLORATORY VALIDATION RUNS
+These are intentionally small, underfit candidates used to gather limited comparison evidence. They are not full or tuned comparisons and were not evaluated on the held-out test set.
+Model | Validation Top-1 | Validation Macro F1 | Fit seconds
+Random Forest (40 trees, depth 12) | 34.40% | 43.63% | 10.71
+Extra Trees (60 trees, depth 16) | 46.28% | 56.21% | 42.75
+CatBoost (6 iterations, depth 4) | 10.48% | 3.77% | 249.23
+LightGBM (5 estimators, 15 leaves) | 68.30% | 66.29% | 12.63
+These results do not establish a best model; the Logistic Regression and XGBoost runs had substantially greater training budgets. Full details are in algorithm_comparison_v2.json and algorithm_comparison_bounded.json. The ensemble was not evaluated.

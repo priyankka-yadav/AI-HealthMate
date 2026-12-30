@@ -1,0 +1,46 @@
+{
+  "model": "sklearn.multiclass.OneVsRestClassifier(LogisticRegression)",
+  "parameters": {
+    "solver": "lbfgs",
+    "max_iter": 300,
+    "class_weight": "balanced",
+    "C": 1.0,
+    "random_state": 42,
+    "one_vs_rest_n_jobs": 8
+  },
+  "features": {
+    "count": 377,
+    "order_file": "models/v2/symptom_list.txt",
+    "preprocessing": "existing cleaned CSV features in symptom_list.txt order; float32; no missing values"
+  },
+  "classes": {
+    "count": 413,
+    "encoder": "models/v2/label_encoder.pkl",
+    "class_order_matches_existing_encoder": true
+  },
+  "data_split": {
+    "indices": "models/v2/split_indices.npz",
+    "strategy": "StratifiedGroupKFold; exact packed symptom-vector patterns are group IDs",
+    "outer_folds": 5,
+    "outer_random_state": 42,
+    "inner_folds": 8,
+    "inner_random_state": 43,
+    "train_samples": 129117,
+    "validation_samples": 18446,
+    "test_samples": 36891,
+    "group_overlap_across_partitions": false,
+    "classes_in_each_partition": 413
+  },
+  "resampling": "None; no synthetic symptom combinations were generated.",
+  "calibration": "None; class scores are ranking outputs, not calibrated probabilities.",
+  "model_selection": "Validation only. The completed Logistic Regression candidate had validation Top-1 84.44% and macro F1 83.12%. XGBoost reported validation Top-1 83.47% and macro F1 82.89%; the remaining requested algorithm comparison was incomplete. The grouped test was then used for the Logistic Regression candidate only.",
+  "comparison_limits": {
+    "random_forest": "MemoryError allocating 433061888 bytes",
+    "extra_trees": "MemoryError allocating 433061888 bytes",
+    "xgboost": "Completed 30 iterations; lower validation Top-1 and macro F1 than Logistic Regression; full validation summary was not emitted before the CatBoost run was interrupted.",
+    "catboost": "40-iteration candidate was interrupted after more than 10 minutes with no metric output.",
+    "lightgbm": "Not run after CatBoost exceeded practical runtime.",
+    "rbf_svm": "Not run; 413-class one-vs-one SVC at this training size was computationally impractical."
+  },
+  "active_production_model_replaced": false
+}

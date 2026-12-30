@@ -1,0 +1,69 @@
+{
+  "model_type": "OneVsRest Logistic Regression",
+  "classes": 413,
+  "features": 377,
+  "artifact": "disease_prediction_model.pkl",
+  "label_encoder": "label_encoder.pkl",
+  "feature_list": "symptom_list.txt",
+  "training_config": {
+    "model": "OneVsRestClassifier(LogisticRegression)",
+    "selected_candidate": {
+      "name": "C_2_balanced",
+      "C": 2.0,
+      "class_weight": "balanced",
+      "validation_metrics": {
+        "top1_accuracy": 0.8452781090751382,
+        "top3_accuracy": 0.9564675268350862,
+        "top5_accuracy": 0.9797788138349778,
+        "macro_precision": 0.821844602648615,
+        "macro_recall": 0.8678726375550638,
+        "macro_f1": 0.8322344269366646,
+        "weighted_f1": 0.8474769692197999
+      },
+      "fit_seconds": 242.2903537000002
+    },
+    "final_fit_partition": "original grouped train + validation only",
+    "test_used_for_tuning": false,
+    "parameters": {
+      "C": 2.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 400,
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "features": {
+      "count": 377,
+      "order_file": "models/v3/symptom_list.txt",
+      "source": "exact copy of v2 ordered feature names"
+    },
+    "classes": {
+      "count": 413,
+      "encoder": "models/v3/label_encoder.pkl",
+      "order_matches_v2": true
+    },
+    "partition_file": "models/v2/split_indices.npz",
+    "group_isolation": "exact symptom vector groups; verified pairwise disjoint",
+    "active_production_model_replaced": false
+  },
+  "test_metrics": {
+    "top1_accuracy": 0.8452197012821555,
+    "top3_accuracy": 0.9564392399230165,
+    "top5_accuracy": 0.9795885175245995,
+    "macro_precision": 0.8164889614157981,
+    "macro_recall": 0.8715435490823504,
+    "macro_f1": 0.8328431032747665,
+    "weighted_f1": 0.8471763526916589
+  },
+  "test_scores_are_calibrated": false,
+  "active_model_replaced": false,
+  "evaluation_results": "evaluation_results.json"
+}

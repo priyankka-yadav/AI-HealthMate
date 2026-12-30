@@ -1,0 +1,41 @@
+[
+  {
+    "model": "OvR Logistic Regression",
+    "status": "completed",
+    "validation_top1": 0.8444107123495609,
+    "validation_macro_f1": 0.8311560558923464,
+    "note": "full validation metrics in grouped_logistic_evaluation.json"
+  },
+  {
+    "model": "XGBoost multiclass",
+    "status": "completed",
+    "validation_top1": 0.8347,
+    "validation_macro_f1": 0.8289,
+    "note": "30 iterations; other validation metrics were not emitted before the interrupted comparison run"
+  },
+  {
+    "model": "Random Forest",
+    "status": "failed",
+    "note": "MemoryError allocating 433,061,888 bytes."
+  },
+  {
+    "model": "Extra Trees",
+    "status": "failed",
+    "note": "MemoryError allocating 433,061,888 bytes."
+  },
+  {
+    "model": "CatBoost",
+    "status": "interrupted",
+    "note": "40-iteration multiclass fit exceeded practical runtime (>10 minutes); no metric recorded."
+  },
+  {
+    "model": "LightGBM",
+    "status": "not run",
+    "note": "Not reached after CatBoost runtime limit."
+  },
+  {
+    "model": "RBF SVM",
+    "status": "not run",
+    "note": "413-class one-vs-one training at this data scale was judged computationally infeasible."
+  }
+]
